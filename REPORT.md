@@ -1,10 +1,12 @@
 # Are gregarious dinosaurs overrepresented in the fossil record? A simulation re-test
 
-*Report v2.1, 2026-12-07. This version uses literature-based parameter ranges, constrains scavenger satiation with field evidence (§5.1) and adds an independent agent-based cross-check (§6). The v1 report, which used placeholder ranges, is in `archive/v1/REPORT.md`. Everything here can be reproduced from this repository (see "Reproduce" at the end).*
+*Report v2.2, 2026-12-07. This version uses literature-based parameter ranges, constrains scavenger satiation with field evidence (§5.1), adds an independent agent-based cross-check (§6), and reports raw fossil counts alongside fossils per death (§3.1). The v1 report, which used placeholder ranges, is in `archive/v1/REPORT.md`. Everything here can be reproduced from this repository (see "Reproduce" at the end).*
 
 ## In plain terms
 
-Animals that live in herds do tend to leave slightly more fossils per death than solitary animals, but only slightly and not reliably. In a typical scenario a herd species gets about **12% more** of its deaths into the fossil record. That edge disappears or reverses in about one scenario in six. It shows up because herd animals are less often killed by predators (predator kills rarely fossilize) and because mass deaths can overwhelm scavengers. Change either of those assumptions and most of the edge goes away. Limiting scavenger behaviour to what field studies support raises the edge to about 16%, but doesn't change the picture. A second, independently built simulation gives the same answer. "Systematically overrepresented" overstates it.
+Animals that live in herds do tend to leave slightly more fossils per death than solitary animals, but only slightly and not reliably. In a typical scenario a herd species gets about **12% more** of its deaths into the fossil record. That edge disappears or reverses in about one scenario in six. It shows up because herd animals are less often killed by predators (predator kills rarely fossilize) and because mass deaths can overwhelm scavengers. Change either of those assumptions and most of the edge goes away. Limiting scavenger behaviour to what field studies support raises the edge to about 16%, but doesn't change the picture. A second, independently built simulation gives the same answer. "Systematically overrepresented" overstates it *per death*.
+
+Counting raw fossils instead, which is what a collector sees, the edge roughly doubles to about **26%** (30% under the field-supported scavenger range), because herd species also keep larger populations. But nearly all of that extra comes from one assumption: that fewer predator deaths means more animals alive. If predation in big dinosaurs mostly removed animals that would have died anyway, the raw-count edge shrinks back to the per-death one.
 
 ## Summary
 
@@ -15,9 +17,10 @@ Animals that live in herds do tend to leave slightly more fossils per death than
 - **It is strongest in very large herds with satiated scavengers.** With σ > 0.3, groups of more than 50 animals and β < 1, median R = 1.46 and 94% of points clear 1.1.
 - **Constraining satiation to the field evidence (σ 0–0.4) strengthens the effect but doesn't change the verdict.** Median R is 1.16, with R > 1.1 at 65% and R < 1 at 8% of points. Removing catastrophes then leaves 35% of the effect (§5.1).
 - **An independent agent-based model reproduces the result.** On 200 shared points it has persistent herds, spatial catastrophes, discrete predator attacks and month-by-month carcass fates. Median R is 1.147 vs the cohort model's 1.149, the point-by-point correlation is r = 0.96, and the effect kept under each ablation matches within 0–9 points (§6).
+- **On raw fossil counts the effect is larger but even more dependent on predation (§3.1).** The gregarious species also keeps a 23% larger population, because it loses fewer animals to predators. So its total fossil count is a median **1.26×** the solitary twin's (R > 1.1 at 74% of points; 1.30× and 80% with σ constrained). That clears the 75% bar. But switching off the group effect on predation leaves only 16% of it, so the verdict is still partially replicates.
 - **Why v2 is weaker than v1 (R 1.28 → 1.12).** The literature pass mainly slowed carcass destruction: dinosaur bones weathered over years, not weeks, because theropods rarely crushed bone. Slow destruction lets scattered solitary carcasses get buried too, so the advantage of dying in a cluster shrinks.
 
-**One-line version:** *gregarious species are expected to be modestly overrepresented per death when group living protects against predators and carcass piles satiate scavengers; outside those conditions the bias is small, absent or reversed.*
+**One-line version:** *gregarious species are expected to be modestly overrepresented per death when group living protects against predators and carcass piles satiate scavengers; outside those conditions the bias is small, absent or reversed. In raw fossil counts it may reach about 30%, if herd living also raises population size.*
 
 ---
 
@@ -95,6 +98,34 @@ Every range now cites its source in `config/params.yaml`, or is marked ASSUMPTIO
 | Chance the species is found at all, gregarious vs solitary | 48.8% vs 46.8% (ratio 1.04) |
 | Predation share of deaths, gregarious vs solitary | 8.6% vs 22.0% |
 | Catastrophe share of deaths, gregarious vs solitary | 13.2% vs 11.9% |
+
+### 3.1 Raw fossil counts, not just fossils per death
+
+R measures fossils **per death**: how well each species' deaths get recorded. A reader of "overrepresented in the fossil record" may instead mean the raw count: which species has more fossils? Both species of a pair share the same carrying capacity, but the gregarious species loses fewer animals to predators. So it holds a larger population, which means more deaths and more fossils. The raw-count ratio is
+
+R_count = expected fossils (gregarious) ÷ expected fossils (solitary) = R × (deaths ratio).
+
+Every term is already saved in the sweep, so no new runs were needed (`scripts/abundance.py`, `results/tables/abundance.md`).
+
+| Set | Median R (per death) | Median R_count (95% CI) | R_count > 1.1 | R_count < 1 | Population ratio | Effect kept |
+|---|---|---|---|---|---|---|
+| S0 null | 1.000 | 1.000 | 0% | 50% | 1.00 | — |
+| **S1 full** | 1.121 | **1.260 (1.256–1.263)** | **74%** | 15% | 1.23 | — |
+| S1, σ 0–0.4 (evidence-based) | 1.159 | **1.304 (1.300–1.309)** | **80%** | 11% | 1.23 | — |
+| No catastrophes | 1.052 | 1.189 | 70% | 14% | 1.28 | 74% |
+| No satiation | 1.086 | 1.213 | 72% | 14% | 1.24 | 83% |
+| No discovery bonus | 1.086 | 1.219 | 70% | 17% | 1.24 | 85% |
+| **No group effect on predation** | 1.039 | **1.039** | 34% | 25% | 1.00 | **16%** |
+| Everything off | 1.000 | 0.999 | 0% | 53% | 1.00 | 0% |
+| S3 adversarial | 1.018 | 1.124 | 55% | 24% | 1.25 | — |
+
+What this shows:
+
+- **The raw-count bias is about twice the per-death bias.** In S1, 42% of it (log scale) comes from the gregarious species simply having more deaths. With σ constrained, R_count > 1.1 holds at 80% of points, which clears the pre-registered 75% bar that R fails.
+- **It rests almost entirely on predation.** Without the group effect on predation, populations are equal and R_count falls to R (1.04), keeping 16% of the effect. Catastrophes, satiation and the discovery bonus each matter less on this scale. So under the pre-registered rules the raw-count result also **partially replicates**: it fails on the single-assumption criterion.
+- **The agent-based model agrees.** On the same 200 points its median R_count is 1.36 vs the cohort model's 1.31, with point-by-point r = 0.95.
+
+**Caveat: this depends on predation being additive.** In both models, every animal a predator kills is an animal lost, so less predation means a bigger population. For large herbivores that is debatable. Sinclair et al. (2003) found that prey above about 150 kg are mostly food-limited, and predation on them may be largely *compensatory*: it removes animals that would soon have died of starvation anyway. If so, herd living would barely raise population size, and R_count would shrink back toward R. Group living may also carry population costs these models leave out, such as competition within herds and faster disease spread. **We therefore treat R (per death) as the primary result and R_count as an upper bound** under fully additive predation.
 
 ## 4. What drives the effect
 
@@ -280,16 +311,16 @@ Side-by-side tables: `results/tables/v1_vs_v2_*.md`.
    None of them sets a parameter bound directly.
 3. **Preservation is independent per carcass.** Carcasses buried together are in reality preserved or lost together (a shared sediment and chemistry environment). That correlation isn't modeled. It would make bonebeds more all-or-nothing, which raises the variance of the gregarious species' record but not its expected value.
 4. **The two models share parameter definitions.** The agent-based cross-check (§6) is an independent implementation of the dynamics, but it uses the same parameter vocabulary, predation calibration and exact expected-yield formula. So it tests the cohort model's structural shortcuts, not the parameter ranges or the definition of R. It covers 200 points, not the full sweep. Together the two models have 88 unit tests: null, limiting, conservation and analytic cases.
-5. **R is per death, not per living individual.** It measures how well deaths are recorded. Herds lose fewer animals to predators, so their standing population is larger, which would raise their *absolute* fossil count further. R deliberately leaves this out.
+5. **Predation is additive in both models.** Fewer predator deaths always means a larger population. This barely affects R (per death), but it drives about 40% of the raw-count result (§3.1). Compensatory predation, density-dependent costs of grouping and disease transmission in herds aren't modeled.
 6. **No collection or identification bias.** The models stop at "discovered".
 7. **Habitat is shared within a pair**, and each pair lives in a single habitat.
 8. **Circularity in any empirical test.** Dinosaur gregariousness is often *inferred from* bonebeds, so a Paleobiology Database comparison would be partly circular.
 
 ## 9. Conclusion
 
-With literature-based parameters, the idea survives only in a weak, conditional form. Gregarious species leave about 12% more fossils per death in a typical scenario. That's statistically unambiguous but small, and it fails the pre-registered "systematic" bar: it clears R > 1.1 in only 55% of plausible scenarios and reverses in about 16%. With scavenger satiation limited to what field evidence supports, the edge is about 16%, it clears 1.1 in 65% of scenarios and reverses in 8%. That is still short of systematic. An independently built agent-based model reproduces these numbers and the dependence on each mechanism, so the result is not an artifact of the cohort model's simplifications.
+With literature-based parameters, the idea survives only in a weak, conditional form. Gregarious species leave about 12% more fossils per death in a typical scenario. That's statistically unambiguous but small, and it fails the pre-registered "systematic" bar: it clears R > 1.1 in only 55% of plausible scenarios and reverses in about 16%. With scavenger satiation limited to what field evidence supports, the edge is about 16%, it clears 1.1 in 65% of scenarios and reverses in 8%. That is still short of systematic. Counted as raw fossils, the edge is larger (1.26–1.30×) and clears the bar in 74–80% of scenarios. But that extra rests almost entirely on herd living raising population size through fewer predator deaths, which is uncertain for large herbivores. An independently built agent-based model reproduces these numbers and the dependence on each mechanism, so the result is not an artifact of the cohort model's simplifications.
 
-The effect depends on two things being true together. Group living has to cut per-capita predation (predator kills fossilize poorly), and mass deaths have to overwhelm scavengers. How large it gets depends mostly on scavenger satiation and group size. A fair statement of the result: **gregarious species are expected to be modestly overrepresented per death, mainly in very large herds whose carcass piles satiate scavengers. "Systematic" overrepresentation across dinosaurs is not supported.**
+The effect depends on two things being true together. Group living has to cut per-capita predation (predator kills fossilize poorly), and mass deaths have to overwhelm scavengers. How large it gets depends mostly on scavenger satiation and group size. A fair statement of the result: **gregarious species are expected to be modestly overrepresented per death (about 12–16%), mainly in very large herds whose carcass piles satiate scavengers. In raw fossil counts the bias may reach about 30%, but only if herd living substantially raises population size by reducing predation. "Systematic" overrepresentation across dinosaurs is not supported, because every version of the effect depends on one or two specific mechanisms.**
 
 ## References
 
@@ -330,6 +361,7 @@ uv run python scripts/analyze.py                 # tables -> results/tables/
 uv run python scripts/make_figures.py            # figures -> figures/
 uv run python scripts/compare_versions.py        # v1 vs v2 tables
 uv run python scripts/sigma_constrained.py       # verdict under evidence-based sigma ranges
+uv run python scripts/abundance.py               # raw fossil-count ratio
 uv run python scripts/crosscheck_abm.py run      # agent-based cross-check (~1 h)
 uv run python scripts/crosscheck_abm.py compare
 ```
