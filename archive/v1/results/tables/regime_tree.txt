@@ -1,0 +1,22 @@
+|--- satiation_sigma <= -0.02
+|   |--- predation_share <= 0.22
+|   |   |--- habitat_upland <= 0.50
+|   |   |   |--- weights: [1731.00, 1281.00] class: False
+|   |   |--- habitat_upland >  0.50
+|   |   |   |--- weights: [1319.00, 206.00] class: False
+|   |--- predation_share >  0.22
+|   |   |--- pred_scav_mult <= 1.62
+|   |   |   |--- weights: [891.00, 821.00] class: False
+|   |   |--- pred_scav_mult >  1.62
+|   |   |   |--- weights: [1728.00, 7332.00] class: True
+|--- satiation_sigma >  -0.02
+|   |--- predation_share <= 0.18
+|   |   |--- satiation_sigma <= 0.10
+|   |   |   |--- weights: [560.00, 812.00] class: True
+|   |   |--- satiation_sigma >  0.10
+|   |   |   |--- weights: [624.00, 4570.00] class: True
+|   |--- predation_share >  0.18
+|   |   |--- pred_scav_mult <= 1.55
+|   |   |   |--- weights: [572.00, 3335.00] class: True
+|   |   |--- pred_scav_mult >  1.55
+|   |   |   |--- weights: [444.00, 23774.00] class: True

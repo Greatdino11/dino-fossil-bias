@@ -1,0 +1,22 @@
+|--- satiation_sigma <= 0.03
+|   |--- predation_share <= 0.25
+|   |   |--- log_group_size <= 4.68
+|   |   |   |--- weights: [6563.00, 734.00] class: False
+|   |   |--- log_group_size >  4.68
+|   |   |   |--- weights: [2505.00, 1069.00] class: False
+|   |--- predation_share >  0.25
+|   |   |--- beta <= 0.90
+|   |   |   |--- weights: [1910.00, 2736.00] class: True
+|   |   |--- beta >  0.90
+|   |   |   |--- weights: [2422.00, 668.00] class: False
+|--- satiation_sigma >  0.03
+|   |--- log_group_size <= 3.53
+|   |   |--- beta <= 1.03
+|   |   |   |--- weights: [2862.00, 6110.00] class: True
+|   |   |--- beta >  1.03
+|   |   |   |--- weights: [3068.00, 1018.00] class: False
+|   |--- log_group_size >  3.53
+|   |   |--- beta <= 1.25
+|   |   |   |--- weights: [1941.00, 13397.00] class: True
+|   |   |--- beta >  1.25
+|   |   |   |--- weights: [1140.00, 1857.00] class: True

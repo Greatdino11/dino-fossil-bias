@@ -1,0 +1,19 @@
+=== Same 5,000 base points ===
+S1 (beta 0–1.5, v2 main)            5,000  median R 1.118 (1.113–1.124)  R>1.1  54.9%  R<1  16.7%
+R1 (beta 0–1, groups only protect)  5,000  median R 1.147 (1.142–1.154)  R>1.1  63.1%  R<1   7.9%
+S2d (no group effect on predation)  5,000  median R 1.039 (1.036–1.042)  R>1.1  33.6%  R<1  24.5%
+
+Verdict rule applied to R1: R>1.1 in 63% of points (need >= 75%)
+
+=== S1 (all 50,000 points) by beta ===
+beta in (0.0, 0.5]                 16,667  median R 1.162 (1.159–1.166)  R>1.1  66.0%  R<1   6.7%
+beta in (0.5, 0.9]                 13,333  median R 1.146 (1.143–1.150)  R>1.1  62.7%  R<1   7.1%
+beta in (0.9, 1.1]                  6,667  median R 1.111 (1.106–1.115)  R>1.1  52.9%  R<1  11.1%
+beta in (1.1, 1.25]                 5,000  median R 1.071 (1.067–1.076)  R>1.1  43.4%  R<1  23.5%
+beta in (1.25, 1.5]                 8,333  median R 1.008 (1.005–1.012)  R>1.1  30.3%  R<1  47.1%
+
+=== S1, beta > 1 only, by group size ===
+group size (4.999, 15.558]          4,167  median R 0.995 (0.993–0.997)  R>1.1  12.5%  R<1  54.0%
+group size (15.558, 50.276]         4,167  median R 1.025 (1.022–1.029)  R>1.1  27.8%  R<1  38.5%
+group size (50.276, 158.218]        4,166  median R 1.093 (1.086–1.098)  R>1.1  48.1%  R<1  24.1%
+group size (158.218, 499.902]       4,167  median R 1.191 (1.180–1.206)  R>1.1  64.0%  R<1  16.1%

@@ -1,0 +1,63 @@
+# Parameter space for the sweep.
+#
+# Every value here is a PLACEHOLDER range until Phase 1 (literature pass) replaces or
+# justifies it. Each entry keeps a `source` field: fill it with a citation, or a short
+# reason the range was chosen, before running the full sweep.
+#
+# dist: uniform | loguniform | fixed | choice
+# Units: rates are per year unless stated.
+
+species:
+  group_size:            {dist: loguniform, low: 5,     high: 200,   source: "TODO: bonebed MNI counts"}
+  body_mass_kg:          {dist: loguniform, low: 50,    high: 10000, source: "TODO"}
+  equilibrium_population: {dist: loguniform, low: 500,  high: 20000, source: "TODO: allometric density scaling. Solitary species' mean population"}
+  background_mortality:  {dist: uniform,    low: 0.05,  high: 0.25,  source: "TODO: life-history estimates"}
+
+predation:
+  # Calibrated parameterization (see src/dinosim/predation.py): attack rate and predator
+  # conversion are solved from these so the solitary species' equilibrium is hit exactly.
+  predation_share:         {dist: uniform,    low: 0.1,  high: 0.5,  source: "Share of non-catastrophe deaths due to predators. TODO"}
+  predator_equilibrium:    {dist: loguniform, low: 20,   high: 500,  source: "TODO"}
+  predator_survival:       {dist: uniform,    low: 0.6,  high: 0.9,  source: "TODO: theropod life history"}
+  predator_specialization: {dist: uniform,    low: 0.0,  high: 1.0,  source: "KEY ASSUMPTION - swept. 0 = generalist predators sustained by other prey"}
+  detectability_beta:      {dist: uniform,    low: 0.0,  high: 1.0,  source: "TODO: group-living literature"}
+  vigilance_kappa:         {dist: uniform,    low: 0.0,  high: 0.1,  source: "TODO"}
+  p_multi_kill:            {dist: uniform,    low: 0.0,  high: 0.1,  source: "TODO"}
+
+stressors:
+  # Poisson rate per year, fraction of range hit, mean lethality inside footprint
+  flood:   {rate: {dist: loguniform, low: 0.01, high: 0.5}, footprint: {dist: uniform, low: 0.01, high: 0.3}, lethality: {dist: uniform, low: 0.05, high: 0.6}, source: "TODO"}
+  drought: {rate: {dist: loguniform, low: 0.01, high: 0.5}, footprint: {dist: uniform, low: 0.05, high: 0.5}, lethality: {dist: uniform, low: 0.05, high: 0.5}, source: "TODO"}
+  ash:     {rate: {dist: loguniform, low: 0.001, high: 0.05}, footprint: {dist: uniform, low: 0.01, high: 0.2}, lethality: {dist: uniform, low: 0.3, high: 0.95}, source: "TODO"}
+  disease: {rate: {dist: loguniform, low: 0.01, high: 0.3}, footprint: {dist: uniform, low: 0.05, high: 0.5}, lethality: {dist: uniform, low: 0.05, high: 0.4}, source: "TODO"}
+
+taphonomy:
+  habitat:               {dist: choice, values: [floodplain, upland, coastal], source: "Coarse categories"}
+  # Base rate of a burial event for an ordinary carcass, by habitat (per year).
+  base_burial_rate:
+    floodplain:          {dist: loguniform, low: 0.5,  high: 5.0,  source: "TODO: actualistic taphonomy"}
+    upland:              {dist: loguniform, low: 0.02, high: 0.5,  source: "TODO"}
+    coastal:             {dist: loguniform, low: 0.2,  high: 3.0,  source: "TODO"}
+  # Multiplier on burial rate by cause of death. Floods and ash bury victims almost at once.
+  cause_burial_multiplier:
+    background: 1.0
+    predation:  1.0
+    flood:      {dist: loguniform, low: 50,  high: 500, source: "Flood victims buried in hours to days"}
+    drought:    1.0
+    ash:        {dist: loguniform, low: 100, high: 1000, source: "Ashfall burial in hours"}
+    disease:    1.0
+  # Multiplier on destruction rate by cause. Predator kills are already partly eaten.
+  cause_scavenging_multiplier:
+    predation:  {dist: uniform, low: 1.0, high: 5.0, source: "TODO: carcass utilization by theropods"}
+  scavenging_rate:       {dist: loguniform, low: 5.0,  high: 50.0, source: "TODO: carcass destroyed in ~1-10 weeks"}
+  satiation_sigma:       {dist: uniform,    low: -0.3, high: 0.6,  source: "KEY ASSUMPTION - swept. <0 means clusters attract scavengers"}
+  preservation_prob:
+    floodplain:          {dist: loguniform, low: 0.005, high: 0.1,  source: "TODO"}
+    upland:              {dist: loguniform, low: 0.001, high: 0.02, source: "TODO"}
+    coastal:             {dist: loguniform, low: 0.005, high: 0.1,  source: "TODO"}
+  discovery_prob:        {dist: loguniform, low: 0.001, high: 0.05, source: "TODO"}
+  discovery_gamma:       {dist: uniform,    low: 0.0,   high: 1.0,  source: "KEY ASSUMPTION - swept. 0 = no bonebed discovery bonus"}
+
+simulation:
+  years: 200
+  burn_in_years: 50

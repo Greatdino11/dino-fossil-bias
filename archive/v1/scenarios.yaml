@@ -1,0 +1,70 @@
+# Scenario sets (see PLAN.md section 6). Each scenario lists overrides applied on top of
+# params.yaml after sampling. `n_points` x `replicates` = runs.
+
+S0_null:
+  description: "Both species solitary (group_size = 1). R must be ~1."
+  overrides: {species.group_size: 1}
+  n_points: 5000
+  replicates: 10
+
+S1_full:
+  description: "All mechanisms on. Main result."
+  overrides: {}
+  n_points: 50000
+  replicates: 10
+
+S2a_no_catastrophes:
+  description: "Remove mass-mortality events."
+  overrides: {stressors.flood.rate: 0, stressors.drought.rate: 0, stressors.ash.rate: 0, stressors.disease.rate: 0}
+  n_points: 5000
+  replicates: 10
+
+S2b_no_satiation:
+  description: "Scavengers treat clustered carcasses like single ones."
+  overrides: {taphonomy.satiation_sigma: 0.0}
+  n_points: 5000
+  replicates: 10
+
+S2c_no_discovery_bonus:
+  description: "Bonebeds no easier to find than single carcasses."
+  overrides: {taphonomy.discovery_gamma: 0.0}
+  n_points: 5000
+  replicates: 10
+
+S2d_no_predation_effects:
+  description: "Group living neither helps nor hurts against predators."
+  overrides: {predation.detectability_beta: 1.0, predation.vigilance_kappa: 0.0, predation.p_multi_kill: 0.0}
+  # Note: predation still kills, but at the same per-capita rate for both species.
+  n_points: 5000
+  replicates: 10
+
+S2e_all_off:
+  description: "All clustering mechanisms off. Should collapse to R ~ 1."
+  overrides:
+    taphonomy.satiation_sigma: 0.0
+    taphonomy.discovery_gamma: 0.0
+    predation.detectability_beta: 1.0
+    predation.vigilance_kappa: 0.0
+    predation.p_multi_kill: 0.0
+    taphonomy.cause_burial_multiplier.flood: 1.0
+    taphonomy.cause_burial_multiplier.ash: 1.0
+  n_points: 5000
+  replicates: 10
+
+S3_adversarial:
+  description: "Clusters attract scavengers, upland habitat, drought-heavy. Can the effect reverse?"
+  overrides:
+    taphonomy.satiation_sigma: {dist: uniform, low: -0.3, high: 0.0}
+    taphonomy.habitat: upland
+    stressors.flood.rate: 0.005
+  n_points: 5000
+  replicates: 10
+
+# --- Robustness checks (added after the pre-registered sweep; they do NOT change the verdict) ---
+
+R1_beta_wide:
+  description: "S1, but groups may ATTRACT predators: detectability_beta up to 1.5 (per-capita risk can rise with group size)."
+  overrides:
+    predation.detectability_beta: {dist: uniform, low: 0.0, high: 1.5}
+  n_points: 5000
+  replicates: 10

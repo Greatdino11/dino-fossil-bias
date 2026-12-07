@@ -1,0 +1,13 @@
+,S1_full
+median_R,1.120868353493117
+mean_R_geometric,1.1921978691617796
+cohens_d_paired_log_rate,0.6606357598190088
+detection_prob_gregarious,0.48824599999999996
+detection_prob_solitary,0.467566
+detection_ratio,1.0442290500164682
+predation_share_of_deaths_g,0.086256780028554
+predation_share_of_deaths_s,0.22035255950119295
+catastrophe_share_of_deaths_g,0.13166991269995226
+catastrophe_share_of_deaths_s,0.11884721835470859
+extinction_rate_g,0.0
+extinction_rate_s,0.0
