@@ -10,7 +10,10 @@ Each death event is a *cluster* of k carcasses that died together at one place a
                  probability exp(-rate * T_b), so survivors ~ Binomial(k, that probability).
                  sigma > 0: scavengers are satiated by big clusters (each carcass safer).
                  sigma < 0: big clusters attract scavengers (each carcass less safe).
-3. Preservation. Each buried carcass is preserved independently with preservation_prob.
+3. Preservation. Each buried carcass is preserved with preservation_prob. With
+                 preservation_correlation rho > 0, carcasses buried at one site share its fate:
+                 the number preserved is beta-binomial with mean b * p and intra-site
+                 correlation rho (rho = 1: all or nothing). rho = 0 is the independent case.
 4. Discovery.    A site holding n preserved carcasses is found with probability
                  1 - (1 - discovery_prob) ** (n ** discovery_gamma); if found, all n are
                  collected. gamma = 0 means a site is found with discovery_prob regardless of
@@ -25,7 +28,7 @@ from __future__ import annotations
 from dataclasses import dataclass
 
 import numpy as np
-from scipy.stats import binom
+from scipy.stats import betabinom, binom
 
 from dinosim.causes import ASH, BACKGROUND, CAUSE_NAMES, DISEASE, DROUGHT, FLOOD, N_CAUSES, PREDATION  # noqa: F401
 
@@ -42,6 +45,8 @@ class TaphonomyParams:
     # Multiplier on destruction rate by cause. Defaults to all ones; predator kills are
     # partly eaten already, so the predation entry is typically > 1.
     cause_scavenging_multiplier: np.ndarray | None = None
+    # Intra-site correlation of preservation (0 = independent carcasses, 1 = all or nothing).
+    preservation_correlation: float = 0.0
 
     def __post_init__(self) -> None:
         burial = np.asarray(self.cause_burial_multiplier, dtype=float)
@@ -53,7 +58,7 @@ class TaphonomyParams:
                 raise ValueError(f"{name} must be non-negative")
         if self.base_burial_rate < 0 or self.scavenging_rate < 0:
             raise ValueError("rates must be non-negative")
-        for name in ("preservation_prob", "discovery_prob"):
+        for name in ("preservation_prob", "discovery_prob", "preservation_correlation"):
             if not 0.0 <= getattr(self, name) <= 1.0:
                 raise ValueError(f"{name} must be in [0, 1]")
         object.__setattr__(self, "cause_burial_multiplier", burial)
@@ -69,6 +74,12 @@ class TaphonomyResult:
     # preservation and discovery draws (Rao–Blackwellized). Same mean as `specimens`, far less
     # noise, and R stays defined even when preservation and discovery are rare.
     expected_specimens: np.ndarray | None = None
+    # Expected number of DISCOVERED SITES per cluster (0 or 1), same averaging: an occurrence count.
+    expected_sites: np.ndarray | None = None
+
+    @property
+    def total_expected_sites(self) -> float:
+        return float(self.expected_sites.sum())
 
     @property
     def total_expected_specimens(self) -> float:
@@ -117,8 +128,8 @@ def fossilize(
     p_survive = np.where(np.isinf(t_burial), 0.0, np.exp(-np.nan_to_num(exposure, nan=0.0)))
     buried = rng.binomial(k, p_survive)
 
-    # 3. Preservation of each buried carcass.
-    preserved = rng.binomial(buried, params.preservation_prob)
+    # 3. Preservation of buried carcasses (shared site fate when rho > 0).
+    preserved = preserve(buried, params.preservation_prob, params.preservation_correlation, rng)
 
     # 4. Discovery of the site, then collection of everything preserved there.
     has_bones = preserved > 0
@@ -127,21 +138,57 @@ def fossilize(
     site_found = rng.random(k.shape) < p_find
     specimens = np.where(site_found, preserved, 0)
 
-    expected = expected_yield_given_buried(buried, params.preservation_prob, params.discovery_prob, params.discovery_gamma)
-    return TaphonomyResult(specimens=specimens, site_found=site_found, buried=buried, expected_specimens=expected)
+    expected, sites = expected_given_buried(buried, params.preservation_prob, params.discovery_prob,
+                                            params.discovery_gamma, params.preservation_correlation)
+    return TaphonomyResult(specimens=specimens, site_found=site_found, buried=buried,
+                           expected_specimens=expected, expected_sites=sites)
 
 
-def expected_yield_given_buried(buried: np.ndarray, p_pres: float, d: float, gamma: float) -> np.ndarray:
-    """E[specimens | b buried] = sum_n Binom(n; b, p_pres) * n * (1 - (1 - d) ** (n ** gamma)).
+def _beta_params(p: float, rho: float) -> tuple[float, float]:
+    """Beta(a, b) with mean p and intra-class correlation rho = 1 / (a + b + 1)."""
+    s = (1.0 - rho) / rho
+    return p * s, (1.0 - p) * s
 
-    Computed once per distinct b (cluster sizes repeat a lot), then mapped back.
+
+def preserve(buried: np.ndarray, p: float, rho: float, rng: np.random.Generator) -> np.ndarray:
+    """Carcasses preserved per site. rho = 0: independent; rho = 1: the whole site or nothing."""
+    buried = np.asarray(buried, dtype=np.int64)
+    if rho <= 0.0 or p in (0.0, 1.0):
+        return rng.binomial(buried, p)
+    if rho >= 1.0:
+        return np.where(rng.random(buried.shape) < p, buried, 0)
+    a, b = _beta_params(p, rho)
+    return rng.binomial(buried, rng.beta(a, b, buried.shape))
+
+
+def _preserved_pmf(n: np.ndarray, b: int, p: float, rho: float) -> np.ndarray:
+    if rho <= 0.0 or p in (0.0, 1.0):
+        return binom.pmf(n, b, p)
+    if rho >= 1.0:
+        return np.where(n == b, p, 0.0)
+    a, bb = _beta_params(p, rho)
+    return betabinom.pmf(n, b, a, bb)
+
+
+def expected_given_buried(buried: np.ndarray, p_pres: float, d: float, gamma: float,
+                          rho: float = 0.0) -> tuple[np.ndarray, np.ndarray]:
+    """(E[specimens | b buried], E[site discovered | b buried]) per cluster.
+
+    E[specimens] = sum_n P(n | b) * n * (1 - (1 - d) ** (n ** gamma)); E[site] drops the factor n.
+    P(n | b) is binomial (rho = 0) or beta-binomial (rho > 0). Computed once per distinct b.
     """
     buried = np.asarray(buried, dtype=np.int64)
     unique_b, inverse = np.unique(buried, return_inverse=True)
-    values = np.zeros(unique_b.size)
+    spec, site = np.zeros(unique_b.size), np.zeros(unique_b.size)
     for i, b in enumerate(unique_b):
         if b == 0:
             continue
         n = np.arange(1, b + 1)
-        values[i] = np.sum(binom.pmf(n, b, p_pres) * n * (1.0 - (1.0 - d) ** (n.astype(float) ** gamma)))
-    return values[inverse].reshape(buried.shape)
+        w = _preserved_pmf(n, int(b), p_pres, rho) * (1.0 - (1.0 - d) ** (n.astype(float) ** gamma))
+        spec[i], site[i] = np.sum(w * n), np.sum(w)
+    return spec[inverse].reshape(buried.shape), site[inverse].reshape(buried.shape)
+
+
+def expected_yield_given_buried(buried: np.ndarray, p_pres: float, d: float, gamma: float, rho: float = 0.0) -> np.ndarray:
+    """E[specimens | b buried] (see expected_given_buried)."""
+    return expected_given_buried(buried, p_pres, d, gamma, rho)[0]

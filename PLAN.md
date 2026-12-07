@@ -215,6 +215,7 @@ All parameters live in `config/params.yaml`. Each has a range, a distribution an
 >
 > **v2.1 (2026-12-07):**
 > - **σ constrained:** the evidence-based range is 0–0.4 (subset of the S1 sweep; no rerun needed). Median R 1.159, R > 1.1 in 65% of points; the verdict is unchanged.
+> - **Shared site fate (P1 scenarios):** with rho = 1, specimens per death are 1.88× but sites per death are 0.89×. The specimen gain runs through gamma. The ABM agrees (2.07 / 0.87).
 > - **Phase 6 done:** the agent-based model at 200 points × 10 replicates × 6 scenarios agrees with the cohort model (median R 1.147 vs 1.149, r = 0.96, ablation effect-kept within 9 points).
 
 ## 6. Experimental design

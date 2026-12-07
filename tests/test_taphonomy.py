@@ -142,3 +142,55 @@ def test_representation_ratio_basic():
 def test_representation_ratio_undefined_when_no_fossils():
     assert np.isnan(representation_ratio(0, 100, 10, 100))
     assert np.isnan(representation_ratio(10, 100, 0, 100))
+
+
+# --- Shared site fate (preservation correlation) -----------------------------------------------
+
+from dinosim.taphonomy import expected_given_buried, preserve  # noqa: E402
+
+
+def test_rho_zero_matches_independent_binomial():
+    from scipy.stats import binom
+    b, p, d, g = 7, 0.2, 0.05, 0.6
+    n = np.arange(1, b + 1)
+    manual = np.sum(binom.pmf(n, b, p) * n * (1 - (1 - d) ** (n ** g)))
+    spec, _ = expected_given_buried(np.array([b]), p, d, g, 0.0)
+    assert np.isclose(spec[0], manual)
+
+
+@pytest.mark.parametrize("rho", [0.3, 0.8])
+def test_correlated_expectation_matches_simulation(rho):
+    rng = np.random.default_rng(11)
+    b, p, d, g = 12, 0.15, 0.3, 0.8
+    buried = np.full(200_000, b)
+    n = preserve(buried, p, rho, rng)
+    found = rng.random(n.size) < np.where(n > 0, 1 - (1 - d) ** (n.astype(float) ** g), 0.0)
+    spec, site = expected_given_buried(np.array([b]), p, d, g, rho)
+    assert np.isclose(np.mean(np.where(found, n, 0)), spec[0], rtol=0.03)
+    assert np.isclose(found.mean(), site[0], rtol=0.03)
+
+
+def test_all_or_nothing_preservation():
+    n = preserve(np.full(10_000, 5), 0.3, 1.0, np.random.default_rng(12))
+    assert set(np.unique(n)) <= {0, 5}
+    assert abs((n == 5).mean() - 0.3) < 0.02
+
+
+def test_shared_fate_keeps_mean_preserved_count():
+    rng = np.random.default_rng(13)
+    for rho in (0.0, 0.5, 1.0):
+        assert abs(preserve(np.full(100_000, 20), 0.1, rho, rng).mean() - 2.0) < 0.05
+
+
+def test_without_discovery_bonus_correlation_leaves_expected_specimens_unchanged():
+    b = np.array([1, 4, 30])
+    base, _ = expected_given_buried(b, 0.05, 0.02, 0.0, 0.0)
+    for rho in (0.3, 0.9, 1.0):
+        spec, _ = expected_given_buried(b, 0.05, 0.02, 0.0, rho)
+        assert np.allclose(spec, base)
+
+
+def test_shared_fate_means_fewer_sites():
+    b = np.array([30])
+    sites = [expected_given_buried(b, 0.05, 0.02, 0.5, rho)[1][0] for rho in (0.0, 0.5, 1.0)]
+    assert sites[0] > sites[1] > sites[2]

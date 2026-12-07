@@ -70,6 +70,7 @@ def build_models(row: Mapping[str, Any]) -> dict[str, Any]:
             preservation_prob=float(row[f"taphonomy.preservation_prob.{habitat}"]),
             discovery_prob=float(row["taphonomy.discovery_prob"]),
             discovery_gamma=float(row["taphonomy.discovery_gamma"]),
+            preservation_correlation=float(row.get("taphonomy.preservation_correlation", 0.0)),
         ),
     )
 
@@ -81,6 +82,7 @@ def _species_outcomes(rec: SpeciesRecord, tp: TaphonomyParams, burn_in: int, rng
         f"deaths_{tag}": rec.deaths,
         f"specimens_{tag}": fossils.total_specimens,
         f"expected_specimens_{tag}": fossils.total_expected_specimens,
+        f"expected_sites_{tag}": fossils.total_expected_sites,
         f"sites_{tag}": fossils.total_sites,
         f"detected_{tag}": fossils.detected,
         f"mean_pop_{tag}": float(rec.population[burn_in:].mean()),

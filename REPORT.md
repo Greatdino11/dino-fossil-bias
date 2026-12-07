@@ -1,12 +1,14 @@
 # Are gregarious dinosaurs overrepresented in the fossil record? A simulation re-test
 
-*Report v2.2, 2026-12-07. This version uses literature-based parameter ranges, constrains scavenger satiation with field evidence (§5.1), adds an independent agent-based cross-check (§6), and reports raw fossil counts alongside fossils per death (§3.1). The v1 report, which used placeholder ranges, is in `archive/v1/REPORT.md`. Everything here can be reproduced from this repository (see "Reproduce" at the end).*
+*Report v2.3, 2026-12-07. This version uses literature-based parameter ranges, constrains scavenger satiation with field evidence (§5.1), adds an independent agent-based cross-check (§6), reports raw fossil counts alongside fossils per death (§3.1), and tests shared site fate and occurrence counts (§5.3). The v1 report, which used placeholder ranges, is in `archive/v1/REPORT.md`. Everything here can be reproduced from this repository (see "Reproduce" at the end).*
 
 ## In plain terms
 
 Animals that live in herds do tend to leave slightly more fossils per death than solitary animals, but only slightly and not reliably. In a typical scenario a herd species gets about **12% more** of its deaths into the fossil record. That edge disappears or reverses in about one scenario in six. It shows up because herd animals are less often killed by predators (predator kills rarely fossilize) and because mass deaths can overwhelm scavengers. Change either of those assumptions and most of the edge goes away. Limiting scavenger behaviour to what field studies support raises the edge to about 16%, but doesn't change the picture. A second, independently built simulation gives the same answer. "Systematically overrepresented" overstates it *per death*.
 
 Counting raw fossils instead, which is what a collector sees, the edge roughly doubles to about **26%** (30% under the field-supported scavenger range), because herd species also keep larger populations. But nearly all of that extra comes from one assumption: that fewer predator deaths means more animals alive. If predation in big dinosaurs mostly removed animals that would have died anyway, the raw-count edge shrinks back to the per-death one.
+
+One more twist: if a burial site tends to keep all of its skeletons or none (which giant bonebeds suggest), herd species get far *more specimens* (roughly 1.6–2× per death) but turn up in slightly *fewer fossil localities* (about 0.9×). So whether herd dinosaurs look overrepresented can depend on whether you count bones or count sites.
 
 ## Summary
 
@@ -18,9 +20,10 @@ Counting raw fossils instead, which is what a collector sees, the edge roughly d
 - **Constraining satiation to the field evidence (σ 0–0.4) strengthens the effect but doesn't change the verdict.** Median R is 1.16, with R > 1.1 at 65% and R < 1 at 8% of points. Removing catastrophes then leaves 35% of the effect (§5.1).
 - **An independent agent-based model reproduces the result.** On 200 shared points it has persistent herds, spatial catastrophes, discrete predator attacks and month-by-month carcass fates. Median R is 1.147 vs the cohort model's 1.149, the point-by-point correlation is r = 0.96, and the effect kept under each ablation matches within 0–9 points (§6).
 - **On raw fossil counts the effect is larger but even more dependent on predation (§3.1).** The gregarious species also keeps a 23% larger population, because it loses fewer animals to predators. So its total fossil count is a median **1.26×** the solitary twin's (R > 1.1 at 74% of points; 1.30× and 80% with σ constrained). That clears the 75% bar. But switching off the group effect on predation leaves only 16% of it, so the verdict is still partially replicates.
+- **Shared site fate changes the picture, and the direction depends on the counting unit (§5.3).** If carcasses buried together are preserved or lost together, the specimens-per-death bias jumps to 1.6–1.9×, with R > 1.1 at 86–89% of points. But the bias in *occurrences* (sites per death) reverses to 0.89–0.94. The specimen gain runs almost entirely through the bonebed discovery bonus γ. Both ρ and γ are unmeasured, but mega-bonebeds argue for high ρ, and γ ≈ 1 is the natural baseline.
 - **Why v2 is weaker than v1 (R 1.28 → 1.12).** The literature pass mainly slowed carcass destruction: dinosaur bones weathered over years, not weeks, because theropods rarely crushed bone. Slow destruction lets scattered solitary carcasses get buried too, so the advantage of dying in a cluster shrinks.
 
-**One-line version:** *gregarious species are expected to be modestly overrepresented per death when group living protects against predators and carcass piles satiate scavengers; outside those conditions the bias is small, absent or reversed. In raw fossil counts it may reach about 30%, if herd living also raises population size.*
+**One-line version:** *gregarious species are expected to be modestly overrepresented per death when group living protects against predators and carcass piles satiate scavengers; outside those conditions the bias is small, absent or reversed. In raw fossil counts it may reach about 30%, if herd living also raises population size. If bonebeds are preserved as all-or-nothing units, the specimen bias roughly doubles while the occurrence (locality) bias reverses, so the answer depends on what is counted.*
 
 ---
 
@@ -253,6 +256,55 @@ It's strongest where σ > 0.3, groups exceed 50 animals and β < 1: median R = 1
 
 Even if groups only ever protect (R1, β ≤ 1), R > 1.1 holds at only 63% of points, still below the 75% bar. With β > 1, very large herds (over ~160) keep R = 1.19, because their catastrophe clusters still swamp scavengers. Small herds (under ~16) reverse slightly (R = 0.995).
 
+### 5.3 Shared site fate and the counting unit
+
+**The assumption.** The main sweep treats every buried carcass as preserved independently. In reality, carcasses buried together share sediment, groundwater and chemistry, so a site tends to preserve all of them or none. We added an intra-site preservation correlation ρ:
+- ρ = 0: independent carcasses, as in the main sweep.
+- ρ = 1: all or nothing. The number preserved at a site with b buried carcasses is beta-binomial with the same mean b·p.
+
+The *expected number of preserved carcasses doesn't change*; only how they are spread across sites does. We also now record the expected number of *discovered sites*, so we can compare counting units: specimens, the main measure, and occurrences, meaning localities, the unit of most locality-based databases. Scenarios P1 (ρ = 0, 0.5, 1) run on the first 5,000 base points, 10 replicates each. With ρ = 0 they reproduce S1 exactly (`scripts/preservation_corr.py`, `results/tables/preservation_corr.md`).
+
+| Median ratio, gregarious ÷ solitary | ρ = 0 | ρ = 0.5 | ρ = 1 |
+|---|---|---|---|
+| Specimens per death (R) | 1.12 (55% > 1.1) | **1.59** (86%) | **1.88** (89%) |
+| Total specimens | 1.26 | 1.76 | 2.08 |
+| Sites per death (occurrences) | 1.06 (27% < 1) | **0.94** (69% < 1) | **0.89** (78% < 1) |
+| Total sites | 1.19 | 1.01 | 0.96 |
+
+Two things happen at once:
+- **Specimens: the bias grows a lot.** Shared fate concentrates the same expected number of preserved skeletons into fewer, richer sites. Rich sites are easier to find, so more specimens are recovered.
+- **Occurrences: the bias reverses.** Fewer sites survive, so the gregarious species turns up in *fewer* localities per death than its solitary twin.
+
+**Almost all of the specimen gain runs through the discovery bonus γ.** With γ = 0 a site is no easier to find for holding more skeletons, and shared fate cannot change expected specimens at all (a tested identity):
+
+| γ | R at ρ = 0 / 0.5 / 1 | Sites per death at ρ = 0 / 0.5 / 1 |
+|---|---|---|
+| 0–0.1 | 1.09 / 1.11 / 1.12 | 1.04 / 0.87 / 0.81 |
+| 0.1–0.4 | 1.11 / 1.31 / 1.41 | 1.06 / 0.89 / 0.83 |
+| 0.4–0.7 | 1.12 / 1.78 / 2.22 | 1.07 / 0.93 / 0.88 |
+| 0.7–1 | 1.15 / 2.94 / 4.39 | 1.07 / 1.01 / 0.98 |
+
+**How plausible are high ρ and high γ?**
+- **ρ: mega-bonebeds argue for strong sharing.** With independent preservation and p of 0.002–0.05, a herd of 500 buried together would leave about 1–25 preserved individuals. Monodominant bonebeds with hundreds of individuals, such as Hilda (Eberth et al. 2010), are hard to produce that way. They are what shared site fate predicts.
+- **γ: around 1 is the natural baseline.** γ = 1 means each preserved skeleton has its own chance of eroding out and being noticed, and the site is found if any one is. Values below 1 require the skeletons at a site to be exposed together, which happens in tightly packed beds.
+
+Neither quantity has been measured, but both point toward the large-specimen-bias corner.
+
+**Implication.** Whether gregarious dinosaurs look overrepresented depends on what is counted. Under shared site fate:
+- in specimen counts, the bias is large (roughly 1.6–2×) and consistent;
+- in occurrence counts, the bias is small and *reversed* (0.9–0.94 per death).
+
+A study counting specimens and one counting localities could reach opposite conclusions from the same fossil record.
+
+**The agent-based model agrees.** We ran it on the cross-check's 200 points at ρ = 0 and ρ = 1, 10 replicates each (4,000 runs, 0 errors):
+
+| Same 200 points | ABM ρ = 0 | Cohort ρ = 0 | ABM ρ = 1 | Cohort ρ = 1 | r at ρ = 1 |
+|---|---|---|---|---|---|
+| Specimens per death | 1.15 | 1.15 | **2.07** | **1.93** | 0.99 |
+| Sites per death | 1.07 | 1.06 | **0.87** | **0.88** | 0.95 |
+
+![F11](figures/F11_counting_unit.png)
+
 ## 6. Independent cross-check: an agent-based model
 
 Every number above comes from one cohort model. A result can be an artifact of how a model is built, so we wrote a second, independent implementation (`src/dinosim/abm.py`, PLAN Phase 6). It answers the same question from the same parameter rows, but replaces the cohort model's main shortcuts with explicit agents:
@@ -309,7 +361,7 @@ Side-by-side tables: `results/tables/v1_vs_v2_*.md`.
    - the Mara scavenger share (5% in the paper's budget, 6–9% in the press release).
 
    None of them sets a parameter bound directly.
-3. **Preservation is independent per carcass.** Carcasses buried together are in reality preserved or lost together (a shared sediment and chemistry environment). That correlation isn't modeled. It would make bonebeds more all-or-nothing, which raises the variance of the gregarious species' record but not its expected value.
+3. **Shared site fate is tested only as a sensitivity analysis.** The main sweep treats preservation as independent per carcass. §5.3 shows this is not innocuous: with shared site fate and a discovery bonus, the specimen bias grows sharply and the occurrence bias reverses. Neither ρ nor γ has been measured. A taphonomic survey of bonebed richness against locality counts could constrain both.
 4. **The two models share parameter definitions.** The agent-based cross-check (§6) is an independent implementation of the dynamics, but it uses the same parameter vocabulary, predation calibration and exact expected-yield formula. So it tests the cohort model's structural shortcuts, not the parameter ranges or the definition of R. It covers 200 points, not the full sweep. Together the two models have 88 unit tests: null, limiting, conservation and analytic cases.
 5. **Predation is additive in both models.** Fewer predator deaths always means a larger population. This barely affects R (per death), but it drives about 40% of the raw-count result (§3.1). Compensatory predation, density-dependent costs of grouping and disease transmission in herds aren't modeled.
 6. **No collection or identification bias.** The models stop at "discovered".
@@ -320,7 +372,9 @@ Side-by-side tables: `results/tables/v1_vs_v2_*.md`.
 
 With literature-based parameters, the idea survives only in a weak, conditional form. Gregarious species leave about 12% more fossils per death in a typical scenario. That's statistically unambiguous but small, and it fails the pre-registered "systematic" bar: it clears R > 1.1 in only 55% of plausible scenarios and reverses in about 16%. With scavenger satiation limited to what field evidence supports, the edge is about 16%, it clears 1.1 in 65% of scenarios and reverses in 8%. That is still short of systematic. Counted as raw fossils, the edge is larger (1.26–1.30×) and clears the bar in 74–80% of scenarios. But that extra rests almost entirely on herd living raising population size through fewer predator deaths, which is uncertain for large herbivores. An independently built agent-based model reproduces these numbers and the dependence on each mechanism, so the result is not an artifact of the cohort model's simplifications.
 
-The effect depends on two things being true together. Group living has to cut per-capita predation (predator kills fossilize poorly), and mass deaths have to overwhelm scavengers. How large it gets depends mostly on scavenger satiation and group size. A fair statement of the result: **gregarious species are expected to be modestly overrepresented per death (about 12–16%), mainly in very large herds whose carcass piles satiate scavengers. In raw fossil counts the bias may reach about 30%, but only if herd living substantially raises population size by reducing predation. "Systematic" overrepresentation across dinosaurs is not supported, because every version of the effect depends on one or two specific mechanisms.**
+The largest remaining uncertainty is not a mechanism but a pair of taphonomic unknowns: whether carcasses buried together are preserved together (ρ), and how much a richer site is easier to find (γ). If both are high, as mega-bonebeds and simple detection arguments suggest, gregarious species are strongly overrepresented in *specimen* counts (about 1.6–2× per death) but slightly underrepresented in *occurrence* counts (about 0.9×).
+
+The effect depends on two things being true together. Group living has to cut per-capita predation (predator kills fossilize poorly), and mass deaths have to overwhelm scavengers. How large it gets depends mostly on scavenger satiation and group size. A fair statement of the result: **gregarious species are expected to be modestly overrepresented per death (about 12–16%), mainly in very large herds whose carcass piles satiate scavengers. In raw fossil counts the bias may reach about 30%, but only if herd living substantially raises population size by reducing predation. "Systematic" overrepresentation across dinosaurs is not supported, because every version of the effect depends on one or two specific mechanisms. Whether the bias is large, small or reversed also depends on whether specimens or localities are counted, and on how bonebeds preserve. A paleobiological study should state its counting unit before interpreting abundance of gregarious taxa.**
 
 ## References
 
@@ -362,6 +416,9 @@ uv run python scripts/make_figures.py            # figures -> figures/
 uv run python scripts/compare_versions.py        # v1 vs v2 tables
 uv run python scripts/sigma_constrained.py       # verdict under evidence-based sigma ranges
 uv run python scripts/abundance.py               # raw fossil-count ratio
+uv run python scripts/run_sweep.py P1_rho0 P1_rho05 P1_rho1
+uv run python scripts/preservation_corr.py abm   # ABM check of shared site fate
+uv run python scripts/preservation_corr.py analyze
 uv run python scripts/crosscheck_abm.py run      # agent-based cross-check (~1 h)
 uv run python scripts/crosscheck_abm.py compare
 ```

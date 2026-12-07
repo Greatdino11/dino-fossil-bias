@@ -68,3 +68,25 @@ R1_beta_protective:
     predation.detectability_beta: {dist: uniform, low: 0.0, high: 1.0}
   n_points: 5000
   replicates: 10
+
+# Shared fate of carcasses buried at one site (intra-site preservation correlation rho).
+# Same first 5,000 base points as the ablations; P1_rho0 reproduces S1 on those points and adds
+# the expected-occurrence (site) outputs.
+P1_rho0:
+  description: "Independent preservation (as S1), with occurrence outputs."
+  overrides: {taphonomy.preservation_correlation: 0.0}
+  n_points: 5000
+  replicates: 10
+
+P1_rho05:
+  description: "Moderately shared site fate (rho = 0.5)."
+  overrides: {taphonomy.preservation_correlation: 0.5}
+  n_points: 5000
+  replicates: 10
+
+P1_rho1:
+  description: "All-or-nothing sites (rho = 1)."
+  overrides: {taphonomy.preservation_correlation: 1.0}
+  n_points: 5000
+  replicates: 10
+

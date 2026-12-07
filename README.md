@@ -30,6 +30,7 @@ uv run pytest
 - [x] Phase 1: literature-based parameter ranges (v2, `config/params.yaml`); v1 archived in `archive/v1/`
 - [x] v2 rerun: sweep, verdict, analysis, figures, report (median R 1.12; partially replicates — see REPORT.md)
 - [x] Phase 6: agent-based cross-check (`src/dinosim/abm.py`, `scripts/crosscheck_abm.py`; r = 0.96 vs cohort model)
+- [x] Shared site fate + occurrence counts (`scripts/preservation_corr.py`; rho = 1: specimens/death 1.88×, sites/death 0.89×; ABM agrees)
 - [x] Raw fossil-count ratio (`scripts/abundance.py`; median 1.26×, predation-dependent)
 - [x] Scavenger satiation constrained by field evidence (`scripts/sigma_constrained.py`; σ 0–0.4 → median R 1.16)
 - [ ] Stretch: PBDB comparison

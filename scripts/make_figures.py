@@ -315,6 +315,35 @@ def f10_abm() -> None:
     save(fig, "F10_abm_crosscheck")
 
 
+def f11_counting_unit() -> None:
+    path = TABLES / "preservation_corr.csv"
+    if not path.exists():
+        return
+    d = pd.read_csv(path)
+    d = d[d["sigma"] == "all sigma"]
+    fig, ax = plt.subplots(figsize=(6.2, 4.2))
+    for metric, color, label in (("specimens per death", BLUE, "specimens per death"),
+                                 ("sites per death", ORANGE, "fossil sites per death (occurrences)")):
+        m = d[d["metric"] == metric].sort_values("rho")
+        ax.plot(m["rho"], m["median"], color=color, lw=2, marker="o", ms=7, label=label)
+        ax.fill_between(m["rho"], m["ci_low"], m["ci_high"], color=color, alpha=0.15, lw=0)
+        last = m.iloc[-1]
+        ax.text(last["rho"] + 0.03, last["median"], f"{last['median']:.2f}", va="center", fontsize=9, color=INK)
+    ax.axhline(1, color=INK2, lw=1)
+    ax.set_xticks([0, 0.5, 1], ["0\nindependent", "0.5", "1\nall or nothing"])
+    ax.set_xlim(-0.05, 1.15)
+    ax.set_yscale("log")
+    ax.yaxis.set_major_locator(plt.FixedLocator([0.8, 0.9, 1, 1.25, 1.5, 2]))
+    ax.yaxis.set_major_formatter(plt.FixedFormatter(["0.8", "0.9", "1", "1.25", "1.5", "2"]))
+    ax.yaxis.set_minor_locator(plt.NullLocator())
+    ax.set_ylim(0.8, 2.2)
+    ax.set_xlabel("Shared fate of carcasses buried at one site (ρ)")
+    ax.set_ylabel("Gregarious ÷ solitary (median)")
+    ax.legend(loc="upper left", frameon=False)
+    ax.set_title("F11. Bonebeds as units: more specimens, fewer sites")
+    save(fig, "F11_counting_unit")
+
+
 def main() -> None:
     FIG.mkdir(exist_ok=True)
     style()
@@ -329,6 +358,7 @@ def main() -> None:
     f8_example()
     f9_beta(pts["S1_full"])  # v2: S1 itself spans beta 0–1.5
     f10_abm()
+    f11_counting_unit()
 
 
 if __name__ == "__main__":

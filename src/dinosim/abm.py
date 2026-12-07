@@ -22,7 +22,7 @@ cohort model and this one disagree, the disagreement shows which abstraction mat
 
 Shared on purpose: the parameter vocabulary (`pipeline.build_models`), the calibration that
 turns predation_share / predator_equilibrium into an attack rate (`predation.calibrate`), and
-the exact expected-yield formula for a buried site (`taphonomy.expected_yield_given_buried`).
+the exact expected-yield formula for a buried site (`taphonomy.expected_given_buried`).
 These are definitions and closed-form math, not model structure.
 """
 
@@ -38,7 +38,7 @@ from dinosim.causes import ASH, BACKGROUND, FLOOD, N_CAUSES, PREDATION
 from dinosim.pipeline import build_models
 from dinosim.population import expected_stress_mortality
 from dinosim.predation import calibrate
-from dinosim.taphonomy import expected_yield_given_buried
+from dinosim.taphonomy import expected_given_buried
 
 MONTHS = 12
 DT = 1.0 / MONTHS
@@ -106,11 +106,14 @@ class _Taphonomy:
             self.buried_sites.append(sites[sites > 0])
         s.keep(~buried_now & (s.n > 0))
 
-    def expected_specimens(self) -> float:
+    def expected(self) -> tuple[float, float]:
+        """(expected specimens, expected discovered sites) over every buried site."""
         if not self.buried_sites:
-            return 0.0
+            return 0.0, 0.0
         b = np.concatenate(self.buried_sites)
-        return float(expected_yield_given_buried(b, self.tp.preservation_prob, self.tp.discovery_prob, self.tp.discovery_gamma).sum())
+        tp = self.tp
+        spec, sites = expected_given_buried(b, tp.preservation_prob, tp.discovery_prob, tp.discovery_gamma, tp.preservation_correlation)
+        return float(spec.sum()), float(sites.sum())
 
 
 class _Herds:
@@ -284,7 +287,7 @@ def run_one_abm(row: Mapping[str, Any], seed: np.random.SeedSequence | int) -> d
         deaths = int(sp.deaths_by_cause.sum())
         nonpred = sp.deaths_by_cause[PREDATION] + sp.deaths_by_cause[BACKGROUND]
         out[f"deaths_{tag}"] = deaths
-        out[f"expected_specimens_{tag}"] = sp.taph.expected_specimens()
+        out[f"expected_specimens_{tag}"], out[f"expected_sites_{tag}"] = sp.taph.expected()
         out[f"predation_share_{tag}"] = float(sp.deaths_by_cause[PREDATION] / nonpred) if nonpred else np.nan
         out[f"catastrophe_share_{tag}"] = float(1 - nonpred / deaths) if deaths else np.nan
         out[f"final_pop_{tag}"] = sp.n

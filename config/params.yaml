@@ -98,6 +98,10 @@ taphonomy:
       source: "ASSUMPTION: probability a buried carcass yields at least one fossil element. Absolute level is very uncertain (Marshall et al. 2021: ~1 in 80 million T. rex individuals known as fossils overall); only relative values matter for R except through cluster effects."}
     upland: {dist: loguniform, low: 0.0002, high: 0.005, source: "ASSUMPTION: oxidizing, poorly preserving settings."}
     coastal: {dist: loguniform, low: 0.002, high: 0.05, source: "ASSUMPTION"}
+  # Intra-site correlation of preservation: carcasses buried together share sediment and
+  # chemistry, so a site tends to preserve all or none of them. 0 = independent carcasses (main
+  # sweep); swept in the P1 scenarios (scenarios.yaml, REPORT.md section 5.3).
+  preservation_correlation: 0.0
   discovery_prob: {dist: loguniform, low: 0.001, high: 0.05,
     source: "ASSUMPTION: chance a site with one fossil is exposed and collected. Enters R linearly except through gamma."}
   discovery_gamma: {dist: uniform, low: 0.0, high: 1.0,
