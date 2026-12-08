@@ -2,7 +2,11 @@
 
 *Draft manuscript, 2026-12-07. Target journal: Paleobiology (Article). Every number here comes from the repository at the commit that contains this file. Items marked [TODO] need author input.*
 
-**Authors:** [TODO]
+**Author:** Anmol Deepak
+
+**Affiliation:** [TODO]
+
+**Corresponding author email:** [TODO]
 
 **Running head:** Gregariousness and fossil-record bias
 
@@ -10,7 +14,7 @@
 
 ## Abstract
 
-It is often suggested that gregarious animals should be overrepresented in the fossil record, because group deaths produce concentrated, quickly buried and easily found accumulations. We tested this with two independently built stochastic models of matched species pairs: a gregarious species (group size 5–500) and an otherwise identical solitary twin, subject to predation, catastrophic mass mortality and taphonomy, with parameter ranges from the literature. Across 50,000 parameter points (500,000 runs), judged against criteria fixed before the main sweep, gregarious species leave a median of 12% more fossils per death (95% CI 11.9–12.3%). The edge exceeds 10% at only 55% of points, reverses at 16%, and depends on lower per-capita predation in groups and on scavenger satiation at carcass piles. Constraining satiation with field evidence raises it to 16% without changing that picture. If carcasses buried together share one fate, as mass-death bonebeds suggest, the specimen bias reaches 2.6–3.7× per death within evidence-based ranges, but it then rests almost entirely on catastrophic mass death: without catastrophes, 4–11% of it remains. The bias in the number of localities is then absent (0.95–1.00×). An agent-based implementation reproduces each result. Gregarious taxa are therefore overrepresented only conditionally, and in specimen counts rather than locality counts, so studies of abundance should state their counting unit.
+A plausible expectation is that gregarious animals should be overrepresented in the fossil record, because group deaths produce concentrated, quickly buried and easily found accumulations. We tested this with two independently built stochastic models of matched species pairs: a gregarious species (group size 5–500) and an otherwise identical solitary twin, subject to predation, catastrophic mass mortality and taphonomy, with parameter ranges from the literature. Across 50,000 parameter points (500,000 runs), judged against criteria fixed before the main sweep, gregarious species leave a median of 12% more fossils per death (95% CI 11.9–12.3%). The edge exceeds 10% at only 55% of points, reverses at 16%, and depends on lower per-capita predation in groups and on scavenger satiation at carcass piles. Constraining satiation with field evidence raises it to 16% without changing that picture. If carcasses buried together share one fate, as mass-death bonebeds suggest, the specimen bias reaches 2.6–3.7× per death within evidence-based ranges, but it then rests almost entirely on catastrophic mass death: without catastrophes, 4–11% of it remains. The bias in the number of localities is then absent (0.95–1.00×). An agent-based implementation reproduces each result. Gregarious taxa are therefore overrepresented only conditionally, and in specimen counts rather than locality counts, so studies of abundance should state their counting unit.
 
 **Keywords:** taphonomy, bonebeds, gregariousness, dinosaurs, fossil-record bias, simulation, sampling
 
@@ -18,7 +22,7 @@ It is often suggested that gregarious animals should be overrepresented in the f
 
 ## Introduction
 
-Many dinosaur taxa are known from monodominant bonebeds, and such accumulations are a principal line of evidence for gregarious behavior (e.g., Eberth & Getty 2005; Eberth et al. 2010). A corollary sometimes drawn is that gregarious species should be *overrepresented* in the fossil record relative to solitary species [TODO: cite statements of the hypothesis]. The reasoning is intuitive. Animals that die together in floods or droughts are buried together, carcass piles overwhelm scavengers, and large accumulations are easier to find. Herd members may also die less often from predators, whose kills are scattered and heavily processed.
+Many dinosaur taxa are known from monodominant bonebeds, and such accumulations are a principal line of evidence for gregarious behavior (e.g., Eberth & Getty 2005; Eberth et al. 2010). Bonebeds in the Cretaceous of Alberta form mostly through floods and other events that kill or concentrate many animals at once (Eberth 2015). A natural corollary is that gregarious species should be *overrepresented* in the fossil record relative to solitary species. To our knowledge this has not been tested quantitatively, although related concerns are well established. Death assemblages can depart systematically from the living communities they sample (Kidwell & Flessa 1995), and assemblages dominated by one taxon need not record gregariousness at all: an extant gregarious rodent dominates an attritional cave accumulation built up over many separate events (Mayer et al. 2018). The reasoning for overrepresentation is nonetheless intuitive. Animals that die together in floods or droughts are buried together, carcass piles overwhelm scavengers, and large accumulations are easier to find. Herd members may also die less often from predators, whose kills are scattered and heavily processed.
 
 If this bias exists and is large, it matters for studies of dinosaur abundance, community structure and behavior. It would inflate the apparent abundance of gregarious taxa, and through them, inferences about ecosystem composition. It would also partly undercut the use of bonebed frequency as evidence for gregariousness. But the reasoning has several steps, and each depends on quantities that are uncertain for Mesozoic ecosystems: how strongly group living protects against predators, how often catastrophes strike, whether scavengers are satiated by piles or attracted to them, how preservation varies within a site, and how site richness affects discovery.
 
@@ -225,22 +229,27 @@ All code, configuration, test suites and analysis scripts are at [TODO: reposito
 
 ## Acknowledgments
 
-[TODO]
+I thank the contributors to the Paleobiology Database for the occurrence data used in the pilot analysis. [TODO: add any people or funding to thank.]
+
+**Use of AI tools.** Model code, simulation analyses and drafts of this manuscript were produced with the assistance of Claude (Anthropic), an AI system. The author designed the study questions, directed and reviewed all analyses, and takes full responsibility for the content. All code and results are publicly available for checking (see Data availability).
 
 ## References
 
 - Behrensmeyer, A.K. 1978. Taphonomic and ecologic information from bone weathering. *Paleobiology* 4:150–162. doi:10.1017/S0094837300005820.
 - Behrensmeyer, A.K. 1988. Vertebrate preservation in fluvial channels. *Palaeogeography, Palaeoclimatology, Palaeoecology* 63:183–199. doi:10.1016/0031-0182(88)90096-X.
-- Brown, C.M., Evans, D.C., Campione, N.E., O'Brien, L.J. & Eberth, D.A. 2013. Evidence for taphonomic size bias in the Dinosaur Park Formation (Campanian, Alberta), a model Mesozoic terrestrial alluvial-paralic system. *Palaeogeography, Palaeoclimatology, Palaeoecology* 372:108–[TODO]. doi:10.1016/j.palaeo.2012.06.027.
+- Brown, C.M., Evans, D.C., Campione, N.E., O'Brien, L.J. & Eberth, D.A. 2013. Evidence for taphonomic size bias in the Dinosaur Park Formation (Campanian, Alberta), a model Mesozoic terrestrial alluvial-paralic system. *Palaeogeography, Palaeoclimatology, Palaeoecology* 372:108–122. doi:10.1016/j.palaeo.2012.06.027.
 - Creel, S. & Winnie, J.A. 2005. Responses of elk herd size to fine-scale spatial and temporal variation in the risk of predation by wolves. *Animal Behaviour* 69:1181–1189. doi:10.1016/j.anbehav.2004.07.022.
 - Drumheller, S.K. et al. 2020. High frequencies of theropod bite marks provide evidence for feeding, scavenging, and possible cannibalism in a stressed Late Jurassic ecosystem. *PLOS ONE* 15:e0233115. doi:10.1371/journal.pone.0233115.
-- Eberth, D.A. & Getty, M.A. 2005. Ceratopsian bonebeds: occurrence, origins, and significance. In Currie, P.J. & Koppelhus, E.B. (eds), *Dinosaur Provincial Park: A Spectacular Ancient Ecosystem Revealed*. Indiana University Press. [TODO: pages; confirm editors]
+- Eberth, D.A. 2015. Origins of dinosaur bonebeds in the Cretaceous of Alberta, Canada. *Canadian Journal of Earth Sciences* 52:655–681. doi:10.1139/cjes-2014-0200.
+- Eberth, D.A. & Getty, M.A. 2005. Ceratopsian bonebeds: occurrence, origins, and significance. Pp. 501–536 in Currie, P.J. & Koppelhus, E.B. (eds), *Dinosaur Provincial Park: A Spectacular Ancient Ecosystem Revealed*. Indiana University Press, Bloomington.
 - Eberth, D.A., Brinkman, D.B. & Barkas, V. 2010. A centrosaurine mega-bonebed from the Upper Cretaceous of southern Alberta: implications for behavior and death events. Pp. 495–508 in Ryan, M.J., Chinnery-Allgeier, B.J. & Eberth, D.A. (eds), *New Perspectives on Horned Dinosaurs*. Indiana University Press.
 - Gifford, D.P. & Behrensmeyer, A.K. 1977. Observed formation and burial of a recent human occupation site in Kenya. *Quaternary Research* 8:245–266.
 - Handler, K.S. et al. 2021. Temporal resource partitioning of wildebeest carcasses by scavengers after riverine mass mortality events. *Ecosphere* 12:e03326. doi:10.1002/ecs2.3326.
 - Hebblewhite, M. & Pletscher, D.H. 2002. Effects of elk group size on predation by wolves. *Canadian Journal of Zoology* 80:800–809. doi:10.1139/z02-059.
 - Hone, D.W.E. & Rauhut, O.W.M. 2010. Feeding behaviour and bone utilization by theropod dinosaurs. *Lethaia* 43:232–244. doi:10.1111/j.1502-3931.2009.00187.x.
+- Kidwell, S.M. & Flessa, K.W. 1995. The quality of the fossil record: populations, species, and communities. *Annual Review of Ecology and Systematics* 26:269–299. doi:10.1146/annurev.es.26.110195.001413.
 - Mason et al. 2026. Vultures stabilize carrion decomposition rates during mass mortality events. *Ecology* 107:e70560. doi:10.1002/ecy.70560.
+- Mayer, E.L., Kerber, L., Ribeiro, A.M. & Hubbe, A. 2018. The dominance of an extant gregarious taxon in an attritional accumulation: taphonomy and palaeoecological implications. *Palaeogeography, Palaeoclimatology, Palaeoecology* 505:73–85. doi:10.1016/j.palaeo.2018.05.028.
 - Royle, J.A. & Nichols, J.D. 2003. Estimating abundance from repeated presence–absence data or point counts. *Ecology* 84:777–790.
 - Sinclair, A.R.E., Mduma, S. & Brashares, J.S. 2003. Patterns of predation in a diverse predator–prey system. *Nature* 425:288–290. doi:10.1038/nature01934.
 - Subalusky, A.L. et al. 2017. Annual mass drownings of the Serengeti wildebeest migration influence nutrient cycling and storage in the Mara River. *PNAS* 114:7647–7652. doi:10.1073/pnas.1614778114.
