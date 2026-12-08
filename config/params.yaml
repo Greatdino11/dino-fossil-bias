@@ -100,12 +100,14 @@ taphonomy:
     coastal: {dist: loguniform, low: 0.002, high: 0.05, source: "ASSUMPTION"}
   # Intra-site correlation of preservation: carcasses buried together share sediment and
   # chemistry, so a site tends to preserve all or none of them. 0 = independent carcasses (main
-  # sweep); swept in the P1 scenarios (scenarios.yaml, REPORT.md section 5.3).
+  # sweep); swept in the P1 scenarios (scenarios.yaml, REPORT.md section 5.3). Evidence favours 0.5-1:
+  # depositional setting controls preservation (Behrensmeyer 1988), mass-death bonebeds such as Hilda
+  # (Eberth et al. 2010), bonebeds clustered by horizon (Eberth & Getty 2005). REPORT.md section 5.4.
   preservation_correlation: 0.0
   discovery_prob: {dist: loguniform, low: 0.001, high: 0.05,
     source: "ASSUMPTION: chance a site with one fossil is exposed and collected. Enters R linearly except through gamma."}
   discovery_gamma: {dist: uniform, low: 0.0, high: 1.0,
-    source: "KEY ASSUMPTION - swept. 0 = no bonebed discovery bonus; 1 = findability proportional to specimens."}
+    source: "KEY ASSUMPTION - swept 0-1. Evidence favours 0.5-1: sites are found from shed float, so richer beds are likelier found; Royle & Nichols 2003 detection model gives 1; outcrop cutting a spread-out bed exposes ~sqrt(n) bone, giving ~0.5 (own argument). REPORT.md section 5.4."}
 
 simulation:
   years: 200
