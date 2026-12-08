@@ -1,0 +1,15 @@
+{
+  "title": "dino-fossil-bias: simulations of whether gregarious dinosaurs are overrepresented in the fossil record",
+  "upload_type": "software",
+  "description": "Code, configuration, tests and analysis scripts for two independent stochastic models (a cohort model and an agent-based model) of matched gregarious and solitary species, testing whether group living biases the dinosaur fossil record. Includes point-level results, result tables, figures and the manuscript source.",
+  "creators": [
+    {
+      "name": "Deepak, Anmol",
+      "affiliation": "Independent researcher",
+      "orcid": "0009-0008-1826-1328"
+    }
+  ],
+  "license": "MIT",
+  "keywords": ["taphonomy", "bonebeds", "gregariousness", "dinosaurs", "fossil record", "simulation", "agent-based model"],
+  "version": "1.0.0"
+}

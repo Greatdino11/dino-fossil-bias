@@ -64,7 +64,7 @@ def to_html(md: str) -> str:
 def main() -> None:
     if sys.platform != "darwin":
         sys.exit("textutil is macOS-only; use pandoc elsewhere")
-    for name in ("manuscript", "ODD_abm", "supplement_tables"):
+    for name in ("manuscript", "ODD_abm", "supplement_tables", "cover_letter"):
         src = PAPER / f"{name}.md"
         tmp = PAPER / f".{name}.html"
         tmp.write_text(to_html(src.read_text()))
