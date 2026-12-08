@@ -4,7 +4,9 @@
     # -> paper/manuscript.docx, ODD_abm.docx, supplement_tables.docx, cover_letter.docx
 
 Handles the Markdown used in the paper: headings, paragraphs, bullet and numbered lists, pipe
-tables (as real Word tables), bold, italics and inline code. Body text is Times New Roman 12 pt,
+tables (as real Word tables), bold, italics, inline code, and LaTeX math ($...$ inline, $$...$$
+on its own line for a display equation, optionally numbered with \tag{n}), which becomes native Word
+equations via scripts/latex_omml.py. Body text is Times New Roman 12 pt,
 double-spaced, as journals usually ask for; tables are single-spaced 9 pt. Figures are submitted
 separately (paper/figures/).
 """
@@ -13,6 +15,8 @@ import re
 import zipfile
 from pathlib import Path
 from xml.sax.saxutils import escape
+
+from latex_omml import omml
 
 PAPER = Path(__file__).resolve().parents[1] / "paper"
 FILES = ("manuscript", "ODD_abm", "supplement_tables", "cover_letter")
@@ -23,6 +27,7 @@ CONTENT_TYPES = """<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
 <Default Extension="xml" ContentType="application/xml"/>
 <Override PartName="/word/document.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.document.main+xml"/>
 <Override PartName="/word/styles.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.styles+xml"/>
+<Override PartName="/word/settings.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.settings+xml"/>
 </Types>"""
 RELS = """<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
 <Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">
@@ -31,8 +36,18 @@ RELS = """<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
 DOC_RELS = """<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
 <Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">
 <Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/styles" Target="styles.xml"/>
+<Relationship Id="rId2" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/settings" Target="settings.xml"/>
 </Relationships>"""
-W = 'xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main"'
+# Word 2013+ compatibility, so Word opens the file normally (not in Compatibility Mode, where
+# equations cannot be edited).
+SETTINGS = """<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<w:settings xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main"
+ xmlns:m="http://schemas.openxmlformats.org/officeDocument/2006/math">
+<m:mathPr><m:mathFont m:val="Cambria Math"/><m:dispDef/><m:wrapIndent m:val="1440"/></m:mathPr>
+<w:compat><w:compatSetting w:name="compatibilityMode" w:uri="http://schemas.microsoft.com/office/word" w:val="15"/></w:compat>
+</w:settings>"""
+W = ('xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main" '
+     'xmlns:m="http://schemas.openxmlformats.org/officeDocument/2006/math"')
 
 
 def _heading(level: int, size: int) -> str:
@@ -59,11 +74,20 @@ STYLES = f"""<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
 <w:tblCellMar><w:left w:w="80" w:type="dxa"/><w:right w:w="80" w:type="dxa"/></w:tblCellMar></w:tblPr></w:style>
 </w:styles>"""
 
+MATH = re.compile(r"(\$[^$]+\$)")
+DISPLAY = re.compile(r"\s*\$\$(.+?)\$\$\s*$")
 INLINE = re.compile(r"(\*\*.+?\*\*|`[^`]+`|(?<![A-Za-z*])\*(?!\s).+?(?<!\s)\*(?![\w*]))")
 
 
 def runs(text: str, bold: bool = False) -> str:
     out = []
+    if "$" in text:
+        for part in MATH.split(text):
+            if part.startswith("$") and part.endswith("$") and len(part) > 2:
+                out.append(omml(part[1:-1]))
+            elif part:
+                out.append(runs(part, bold))
+        return "".join(out)
     for part in INLINE.split(text):
         if not part:
             continue
@@ -90,6 +114,26 @@ def _run(t: str, b: bool, i: bool, code: bool) -> str:
 def para(text: str, style: str | None = None, bold: bool = False) -> str:
     ppr = f'<w:pPr><w:pStyle w:val="{style}"/></w:pPr>' if style else ""
     return f"<w:p>{ppr}{runs(text, bold)}</w:p>"
+
+
+def display_math(latex: str) -> str:
+    """A display equation. Numbered ones (\\tag{n}) use the usual Word layout: a borderless
+    three-column table with the equation centred and its number right-aligned."""
+    tag = re.search(r"\\tag\{([^}]*)\}", latex)
+    latex = re.sub(r"\\tag\{[^}]*\}", "", latex).strip()
+    single = '<w:spacing w:before="120" w:after="120" w:line="240" w:lineRule="auto"/>'
+    eq = f'<w:p><w:pPr>{single}</w:pPr><m:oMathPara>{omml(latex)}</m:oMathPara></w:p>'
+    if not tag:
+        return eq
+    cells = [(900, '<w:p/>'), (7560, eq),
+             (900, f'<w:p><w:pPr>{single}<w:jc w:val="right"/></w:pPr><w:r><w:t>({tag.group(1)})</w:t></w:r></w:p>')]
+    tcs = "".join(f'<w:tc><w:tcPr><w:tcW w:w="{w}" w:type="dxa"/><w:vAlign w:val="center"/></w:tcPr>{c}</w:tc>'
+                  for w, c in cells)
+    none = "".join(f'<w:{s} w:val="nil"/>' for s in ("top", "left", "bottom", "right", "insideH", "insideV"))
+    tblpr = (f'<w:tblPr><w:tblW w:w="9360" w:type="dxa"/><w:tblBorders>{none}</w:tblBorders>'
+             '<w:tblLayout w:type="fixed"/></w:tblPr>')
+    grid = "".join(f'<w:gridCol w:w="{w}"/>' for w, _ in cells)
+    return f"<w:tbl>{tblpr}<w:tblGrid>{grid}</w:tblGrid><w:tr>{tcs}</w:tr></w:tbl>"
 
 
 def table(rows: list[list[str]]) -> str:
@@ -140,6 +184,9 @@ def to_body(md: str) -> str:
                 mark = "•" if m.group(1) in "-*" else f"{n}."
                 out.append(para(f"{mark}\t{m.group(2)}", "ListPara"))
                 i += 1
+        elif m := DISPLAY.match(ln):
+            out.append(display_math(m.group(1)))
+            i += 1
         elif ln.startswith("```"):
             i += 1
             while i < len(lines) and not lines[i].startswith("```"):
@@ -148,11 +195,15 @@ def to_body(md: str) -> str:
             i += 1
         else:
             buf = []
-            while i < len(lines) and lines[i].strip() and not re.match(r"(#{1,6}\s|\||\s*([-*]|\d+\.)\s|```)", lines[i]):
+            while i < len(lines) and lines[i].strip() and not re.match(r"(#{1,6}\s|\||\s*([-*]|\d+\.)\s|```|\s*\$\$)", lines[i]):
                 buf.append(lines[i].strip())
                 i += 1
             out.append(para(" ".join(buf)))
-            out.append("<w:p/>")  # blank line between paragraphs
+            j = i
+            while j < len(lines) and not lines[j].strip():
+                j += 1
+            if not (j < len(lines) and DISPLAY.match(lines[j])):
+                out.append("<w:p/>")  # blank line between paragraphs, but not before an equation
     sect = ('<w:sectPr><w:pgSz w:w="12240" w:h="15840"/><w:pgMar w:top="1440" w:right="1440" w:bottom="1440" '
             'w:left="1440" w:header="720" w:footer="720" w:gutter="0"/></w:sectPr>')
     return f'<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\n<w:document {W}><w:body>{"".join(out)}{sect}</w:body></w:document>'
@@ -164,6 +215,7 @@ def write_docx(md_path: Path, out: Path) -> None:
         z.writestr("_rels/.rels", RELS)
         z.writestr("word/_rels/document.xml.rels", DOC_RELS)
         z.writestr("word/styles.xml", STYLES)
+        z.writestr("word/settings.xml", SETTINGS)
         z.writestr("word/document.xml", to_body(md_path.read_text()))
 
 
