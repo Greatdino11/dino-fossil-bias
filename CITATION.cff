@@ -10,7 +10,7 @@ version: 1.0.0
 date-released: 2026-12-07
 license: MIT
 repository-code: "https://github.com/Greatdino11/dino-fossil-bias"
-# doi: TODO add the Zenodo DOI after the first release
+doi: "10.5281/zenodo.24963780"  # concept DOI (all versions); v1.0.0 is 10.5281/zenodo.24963781
 keywords:
   - taphonomy
   - bonebeds

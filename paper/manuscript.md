@@ -1,6 +1,6 @@
 # Does herd living bias the dinosaur fossil record? Simulation shows the answer depends on mass death and on what is counted
 
-*Draft manuscript, 2026-12-07. Target journal: Paleobiology (Article). Every number here comes from the repository at the commit that contains this file. Items marked [TODO] need author input.*
+*Draft manuscript, 2026-12-07. Target journal: Paleobiology (Article). Every number here comes from the repository at the commit that contains this file.*
 
 **Author:** Anmol Deepak
 
@@ -227,7 +227,7 @@ Most parameter ranges come from modern analogues, chiefly East African mammals a
 
 ## Data availability
 
-All code, configuration, test suites and analysis scripts are at https://github.com/Greatdino11/dino-fossil-bias and archived on Zenodo at [TODO: Zenodo DOI]. Every table and figure can be regenerated from the commands listed in the repository's REPORT.md ("Reproduce"). Occurrence data for the pilot in the Discussion were downloaded from the Paleobiology Database (paleobiodb.org; CC BY 4.0) on 7 December 2026; the query is given in `scripts/pbdb_pilot.py`.
+All code, configuration, test suites and analysis scripts are at https://github.com/Greatdino11/dino-fossil-bias and archived on Zenodo (https://doi.org/10.5281/zenodo.24963781; version 1.0.0). Every table and figure can be regenerated from the commands listed in the repository's REPORT.md ("Reproduce"). Occurrence data for the pilot in the Discussion were downloaded from the Paleobiology Database (paleobiodb.org; CC BY 4.0) on 7 December 2026; the query is given in `scripts/pbdb_pilot.py`.
 
 ## Acknowledgments
 

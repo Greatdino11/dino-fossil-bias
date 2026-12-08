@@ -1,5 +1,7 @@
 # dino-fossil-bias
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24963780.svg)](https://doi.org/10.5281/zenodo.24963780)
+
 Are gregarious dinosaurs overrepresented in the fossil record? This repository holds two independently built stochastic models of matched species pairs (a gregarious species and an otherwise identical solitary twin), together with their tests, configuration, analysis scripts, results and the manuscript built from them.
 
 **Paper:** Deepak, A. *Does herd living bias the dinosaur fossil record? Simulation shows the answer depends on mass death and on what is counted.* Manuscript in preparation for *Paleobiology* ([`paper/manuscript.md`](paper/manuscript.md)).
@@ -53,7 +55,7 @@ The Paleobiology Database pilot (`scripts/pbdb_pilot.py`) needs the occurrence f
 
 ## Citation
 
-See [`CITATION.cff`](CITATION.cff). Please cite the paper once published, and this software by its Zenodo DOI.
+See [`CITATION.cff`](CITATION.cff). Please cite the paper once published, and this software by its Zenodo DOI: [10.5281/zenodo.24963780](https://doi.org/10.5281/zenodo.24963780) (all versions; v1.0.0, used for the paper, is [10.5281/zenodo.24963781](https://doi.org/10.5281/zenodo.24963781)).
 
 ## License
 
