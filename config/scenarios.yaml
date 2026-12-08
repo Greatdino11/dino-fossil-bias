@@ -90,3 +90,55 @@ P1_rho1:
   n_points: 5000
   replicates: 10
 
+
+# Null check and ablations under shared site fate (REPORT.md section 5.5). Same 5,000 base points.
+# S2c (gamma = 0) and S2e (gamma = 0) are not repeated: with gamma = 0, expected specimens do not
+# depend on rho (a tested identity), so the existing S2c/S2e runs apply at every rho.
+P2_rho05_S0_null:
+  description: "Null (group_size = 1) at rho = 0.5."
+  overrides: {species.group_size: 1, taphonomy.preservation_correlation: 0.5}
+  n_points: 5000
+  replicates: 10
+
+P2_rho05_S2a_no_catastrophes:
+  description: "No mass-mortality events, rho = 0.5."
+  overrides: {stressors.flood.rate: 0, stressors.drought.rate: 0, stressors.ash.rate: 0, stressors.disease.rate: 0, taphonomy.preservation_correlation: 0.5}
+  n_points: 5000
+  replicates: 10
+
+P2_rho05_S2b_no_satiation:
+  description: "No scavenger satiation, rho = 0.5."
+  overrides: {taphonomy.satiation_sigma: 0.0, taphonomy.preservation_correlation: 0.5}
+  n_points: 5000
+  replicates: 10
+
+P2_rho05_S2d_no_predation_effects:
+  description: "No group effect on predation, rho = 0.5."
+  overrides: {predation.detectability_beta: 1.0, predation.vigilance_kappa: 0.0, predation.p_multi_kill: 0.0, taphonomy.preservation_correlation: 0.5}
+  n_points: 5000
+  replicates: 10
+
+P2_rho1_S0_null:
+  description: "Null (group_size = 1) at rho = 1.0."
+  overrides: {species.group_size: 1, taphonomy.preservation_correlation: 1.0}
+  n_points: 5000
+  replicates: 10
+
+P2_rho1_S2a_no_catastrophes:
+  description: "No mass-mortality events, rho = 1.0."
+  overrides: {stressors.flood.rate: 0, stressors.drought.rate: 0, stressors.ash.rate: 0, stressors.disease.rate: 0, taphonomy.preservation_correlation: 1.0}
+  n_points: 5000
+  replicates: 10
+
+P2_rho1_S2b_no_satiation:
+  description: "No scavenger satiation, rho = 1.0."
+  overrides: {taphonomy.satiation_sigma: 0.0, taphonomy.preservation_correlation: 1.0}
+  n_points: 5000
+  replicates: 10
+
+P2_rho1_S2d_no_predation_effects:
+  description: "No group effect on predation, rho = 1.0."
+  overrides: {predation.detectability_beta: 1.0, predation.vigilance_kappa: 0.0, predation.p_multi_kill: 0.0, taphonomy.preservation_correlation: 1.0}
+  n_points: 5000
+  replicates: 10
+
