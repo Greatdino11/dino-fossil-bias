@@ -6,7 +6,9 @@
 
 **Affiliation:** Independent researcher
 
-**Corresponding author email:** [TODO]
+**Corresponding author:** Anmol Deepak, anmoldeepak.cs@gmail.com
+
+**ORCID:** https://orcid.org/0009-0008-1826-1328
 
 **Running head:** Gregariousness and fossil-record bias
 
