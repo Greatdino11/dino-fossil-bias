@@ -4,7 +4,7 @@ Independent researcher, Coppell, Texas 75019, U.S.A.
 
 anmoldeepak.cs@gmail.com · ORCID 0009-0008-1826-1328
 
-[Date of submission]
+December 8, 2026
 
 The Editors
 
