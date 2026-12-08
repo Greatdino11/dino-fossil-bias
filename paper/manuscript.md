@@ -10,7 +10,7 @@
 
 ## Abstract
 
-It is often suggested that gregarious animals should be overrepresented in the fossil record, because group deaths produce concentrated, quickly buried and easily found accumulations. We tested this idea with two independent stochastic models of matched species pairs: a gregarious species (group size 5–500) and an otherwise identical solitary twin. The models combine predation, catastrophic mass mortality and taphonomy, with parameter ranges taken from the literature on modern large mammals and dinosaur taphonomy. Across 50,000 parameter points (500,000 runs), and with outcome criteria registered before the main sweep, gregarious species leave a median of 12% more fossils per death (95% CI 11.9–12.3%). That edge exceeds 10% in only 55% of scenarios, reverses in 16%, and relies on two mechanisms: lower per-capita predation in groups and the satiation of scavengers by carcass piles. Constraining scavenger satiation with field evidence raises the edge to 16% without changing that picture. If carcasses buried together share one fate, as mass-death bonebeds suggest, the specimen bias grows to 2.6–3.7× per death within evidence-based ranges. But it then depends almost entirely on catastrophic mass death combined with richer sites being easier to find: without catastrophes, only 4–11% of it remains. The bias in the number of localities is then absent (0.95–1.00×). An agent-based implementation with persistent herds, spatial catastrophes and month-by-month carcass fates reproduces each result. Gregarious taxa are therefore not systematically overrepresented. Their overrepresentation is conditional on mass death and appears in specimen counts but not in locality counts, so studies of abundance should state their counting unit.
+It is often suggested that gregarious animals should be overrepresented in the fossil record, because group deaths produce concentrated, quickly buried and easily found accumulations. We tested this with two independently built stochastic models of matched species pairs: a gregarious species (group size 5–500) and an otherwise identical solitary twin, subject to predation, catastrophic mass mortality and taphonomy, with parameter ranges from the literature. Across 50,000 parameter points (500,000 runs), judged against criteria fixed before the main sweep, gregarious species leave a median of 12% more fossils per death (95% CI 11.9–12.3%). The edge exceeds 10% at only 55% of points, reverses at 16%, and depends on lower per-capita predation in groups and on scavenger satiation at carcass piles. Constraining satiation with field evidence raises it to 16% without changing that picture. If carcasses buried together share one fate, as mass-death bonebeds suggest, the specimen bias reaches 2.6–3.7× per death within evidence-based ranges, but it then rests almost entirely on catastrophic mass death: without catastrophes, 4–11% of it remains. The bias in the number of localities is then absent (0.95–1.00×). An agent-based implementation reproduces each result. Gregarious taxa are therefore overrepresented only conditionally, and in specimen counts rather than locality counts, so studies of abundance should state their counting unit.
 
 **Keywords:** taphonomy, bonebeds, gregariousness, dinosaurs, fossil-record bias, simulation, sampling
 
@@ -27,7 +27,7 @@ Here we test the idea quantitatively. We ask three questions:
 2. Which mechanisms carry the effect, and where does it fail or reverse?
 3. Does the answer depend on how the fossil record is counted?
 
-We built two independent simulation models and registered the outcome criteria before running the main sweep. We then narrowed the three most influential unknowns with field and literature evidence.
+We built two independently implemented simulation models and fixed the outcome criteria in a written analysis plan before the main sweep. We then narrowed the three most influential unknowns with field and literature evidence, and report which analyses were planned and which were added after seeing results.
 
 ## Methods
 
@@ -39,7 +39,7 @@ The outcome is
 
 *R* = (expected fossils per death, gregarious) ÷ (expected fossils per death, solitary),
 
-so *R* = 1 means no bias. We use *expected* specimens, exact averages over preservation and discovery given the burial history, which removes most of the noise from rare fossilization. Each parameter point has 10 replicates, and its *R* is their geometric mean. Points are drawn by Latin hypercube sampling over 33 inputs (Table S1). Scenarios share base points and random streams (common random numbers), so every comparison between scenarios is paired point by point.
+so *R* = 1 means no bias. *R* is a ratio *per death*, so it measures how well each species' deaths are recorded, independent of population size; we report raw counts separately. We use *expected* specimens, exact averages over preservation and discovery given the burial history, which removes most of the noise from rare fossilization. Each parameter point has 10 replicates, and its *R* is their geometric mean. Points are drawn by Latin hypercube sampling over 33 inputs (Table S1). Scenarios share base points and random streams (common random numbers), so every comparison between scenarios is paired point by point. Shares of points (e.g., "*R* > 1.1 at 55% of points") describe how much of the plausible parameter space shows an effect. They are not probabilities over real taxa, because the parameter ranges are sampled uniformly rather than weighted by how common each combination was in the Mesozoic. Bootstrap confidence intervals over points likewise measure the precision of the median across that space, not uncertainty about the world.
 
 ### Cohort model
 
@@ -76,7 +76,7 @@ Ranges were taken from the literature where possible and are listed with sources
 
 Three parameters have no direct measurement and were swept widely: satiation σ (−0.3 to 0.6), the discovery exponent γ (0–1) and the intra-site correlation ρ (0, 0.5, 1). We narrow them with indirect evidence in the Results.
 
-### Pre-registered criteria
+### Pre-specified criteria
 
 Before the main sweep we fixed the criteria for the claim that gregarious species are "systematically overrepresented":
 1. The 95% bootstrap CI of the median *R* across points excludes 1.
@@ -84,6 +84,10 @@ Before the main sweep we fixed the criteria for the claim that gregarious specie
 3. No single mechanism carries the effect: switching off any one (catastrophes, satiation, the discovery bonus, or the group effect on predation) leaves at least 50% of the median log *R*.
 
 We also required a validity check: in the null scenario (both species solitary), fewer than 5% of points may show *R* > 1.1. The claim *replicates* if all criteria pass, *partially replicates* if the CI excludes 1 but criterion 2 or 3 fails, and *does not replicate* otherwise.
+
+The thresholds are conventions, not natural constants. A 10% difference per death is roughly the smallest bias that would noticeably shift relative abundances in a fauna. Requiring it at three-quarters of plausible parameter space, and requiring that no single mechanism carry most of it, is our reading of "systematic": a bias that holds across conditions rather than in a particular regime. We report the full distributions so that readers can apply other thresholds.
+
+**Analysis history.** The plan (PLAN.md in the repository) was written before any sweep, but it was not deposited with a third party, so we call the criteria pre-specified rather than formally pre-registered. A first sweep used placeholder parameter ranges. We then replaced every range with a literature-based one before the main sweep reported here, without changing the criteria; the first sweep's results are archived in the repository and summarized in Supplement S3. Four analyses were added after the main results were known and should be read as exploratory: the raw-count ratio, the evidence-based narrowing of σ, the shared-site-fate scenarios, and the evidence-based narrowing of ρ and γ. Narrowing σ, ρ and γ uses subsets of existing runs rather than new parameter choices, and we report results across the full swept ranges alongside every narrowed one.
 
 ### Sensitivity analysis
 
@@ -120,13 +124,13 @@ Removing the group effect on predation leaves 34% of the median effect, and remo
 
 Variation in the effect is driven mainly by scavenger satiation σ (Sobol total-order index 0.51) and group size (0.32), followed by habitat, the destruction rate and β (Fig. S1). The model is strongly interactive: first-order indices sum to only 0.39.
 
-The bias fails in identifiable regimes (Fig. S2). Where carcass piles attract scavengers (σ < 0) and predation causes under 19% of deaths, median *R* = 1.01 and 42% of points reverse. Where groups attract predators more than proportionally (β > 1.25), median *R* = 1.01 and 47% of points reverse. The bias is strongest where σ > 0.3, groups exceed 50 animals and β < 1 (median *R* = 1.46; 94% of points above 1.1).
+The bias fails in identifiable regimes (Fig. S2). Where carcass piles attract scavengers (σ < 0) and predation causes under 19% of deaths, median *R* = 1.01 and 42% of points reverse. Where groups attract predators more than proportionally (β > 1.25), median *R* = 1.01 and 47% of points reverse. The bias is strongest where σ > 0.3, groups exceed 50 animals and β < 1 (median *R* = 1.46; 94% of points above 1.1). It grows with group size and catastrophe rate (Fig. S3) and with satiation and the discovery exponent (Fig. S4), and declines as β rises (Fig. S5). Fig. S6 shows a single example run.
 
 ### Field evidence on satiation strengthens the effect but does not change the verdict
 
-Because σ dominates the variance, we narrowed it with field evidence. At Mara River mass drownings, which average about 1,400 carcasses per event (Subalusky et al. 2017), avian scavengers per carcass were almost two orders of magnitude fewer than at single carcasses on land (Handler et al. 2021), and they consumed only about 5–9% of soft tissue. That implies strong satiation of the scavenger share of destruction (σ_scav ≈ 0.3–0.8). Experimental mass mortalities show that soft-tissue decomposition can *accelerate* with carcass biomass when insects dominate (Mason et al. 2026). But insects do not destroy bone, and weathering, which cannot be satiated, dilutes the scavenger effect on bone. We therefore take σ ∈ [0, 0.4] as evidence-based.
+Because σ dominates the variance, we narrowed it with field evidence (an exploratory analysis). At Mara River mass drownings, which average about 1,400 carcasses per event (Subalusky et al. 2017), avian scavengers per carcass were almost two orders of magnitude fewer than at single carcasses on land (Handler et al. 2021), and they consumed only about 5–9% of soft tissue. That implies strong satiation of the scavenger share of destruction (σ_scav ≈ 0.3–0.8). Experimental mass mortalities show that soft-tissue decomposition can *accelerate* with carcass biomass when insects dominate (Mason et al. 2026). But insects do not destroy bone, and weathering, which cannot be satiated, dilutes the scavenger effect on bone. We therefore take σ ∈ [0, 0.4] as evidence-based.
 
-Because σ was sampled uniformly and independently, the points in that range are an exact sample of the narrower space. There, the median *R* is 1.159 (CI 1.156–1.162), with *R* > 1.1 at 65% and *R* < 1 at 8% of points. Removing catastrophes leaves 35% of the effect. The verdict stays *partially replicates* under every defensible σ range (Table S2).
+Because σ was sampled uniformly and independently, the points in that range are an exact sample of the narrower space. There, the median *R* is 1.159 (CI 1.156–1.162), with *R* > 1.1 at 65% and *R* < 1 at 8% of points. Removing catastrophes leaves 35% of the effect. The verdict stays *partially replicates* under every σ range we considered (Table S2).
 
 ### Raw counts are larger but depend on additive predation
 
@@ -138,7 +142,7 @@ On 200 shared points the agent-based model gives a median *R* of 1.147 (CI 1.104
 
 ### Shared site fate: the counting unit decides the answer
 
-If carcasses buried together are preserved together, two things happen at once (Table 2, Fig. 5). The same expected number of preserved skeletons is concentrated into fewer, richer sites. Rich sites are easier to find, so more specimens are recovered, but fewer sites survive.
+This and the following two sections are exploratory. If carcasses buried together are preserved together, two things happen at once (Table 2, Fig. 5). The same expected number of preserved skeletons is concentrated into fewer, richer sites. Rich sites are easier to find, so more specimens are recovered, but fewer sites survive.
 
 **Table 2.** Median gregarious ÷ solitary ratios by counting unit and intra-site correlation ρ (5,000 points).
 
@@ -163,7 +167,7 @@ On these ranges (γ 0.5–1 with σ 0–0.4; 1,094 points), gregarious species l
 
 ### Under shared site fate, the bias is a mass-death effect
 
-To apply the full criteria under shared site fate, we reran the null and the ablations at ρ = 0.5 and 1 (Table 3). The null check passes in every case. But the mechanisms swap. Predation and satiation, central with independent preservation, now matter little: 82–93% of the effect remains without either. Almost all of it comes from catastrophes together with the discovery bonus. Without catastrophes, only 4–11% remains; without the discovery bonus, 9–18%. The verdict therefore stays *partially replicates*, now because the effect depends on a single mechanism. The agent-based model confirms this at ρ = 1 on its 200 points (Table S3). Its null gives *R* = 1.000. Without catastrophes it keeps 7% of the effect (cohort 8%); without satiation, 85% (cohort 80%); and without the group effect on predation, 82% (cohort 90%). Point-level correlations between the models are *r* = 0.86–0.99.
+To apply the full criteria under shared site fate, we reran the null and the ablations at ρ = 0.5 and 1 (Table 3). The null check passes in every case. But the mechanisms swap. Predation and satiation, central with independent preservation, now matter little: 82–93% of the effect remains without either. Almost all of it comes from catastrophes together with the discovery bonus. Without catastrophes, only 4–11% remains; without the discovery bonus, 9–18%. The verdict therefore stays *partially replicates*, now because the effect depends on a single mechanism (Fig. 6). The agent-based model confirms this at ρ = 1 on its 200 points (Table S3). Its null gives *R* = 1.000. Without catastrophes it keeps 7% of the effect (cohort 8%); without satiation, 85% (cohort 80%); and without the group effect on predation, 82% (cohort 90%). Point-level correlations between the models are *r* = 0.86–0.99.
 
 **Table 3.** Pre-registered criteria under shared site fate, specimens per death.
 
@@ -186,9 +190,13 @@ To apply the full criteria under shared site fate, we reran the null and the abl
 
 Under no combination of assumptions we examined does the bias meet the criteria for "systematic" overrepresentation. With independent preservation, the bias per death is small (12–16%), inconsistent across plausible parameters, and carried by two mechanisms: protection from predators and satiation of scavengers by catastrophe piles. Under the shared site fate that bonebeds suggest, the specimen bias becomes large and nearly universal, but only because herds die together in catastrophes and richer sites are found more often. In both cases the bias is a consequence of specific mechanisms rather than of group living as such. A gregarious taxon that rarely suffers mass mortality, or whose sites are no easier to find, is not expected to be overrepresented.
 
+### How strict is "systematic"?
+
+Our criteria treat a bias that depends on one mechanism as not systematic. A reader could reasonably take a different view: if most gregarious dinosaurs did suffer recurrent mass mortality, a bias that requires mass mortality would still apply to most of them. Our results do not rule that out. They show that the size of any bias is set by how often herds die together and by how bonebeds preserve and are found, not by group living itself. Whether the bias is general for dinosaurs therefore becomes an empirical question about the frequency of mass mortality and about bonebed taphonomy, which the fossil record can address directly.
+
 ### Specimens and localities give different answers
 
-The most general result is that the direction of the bias depends on the counting unit. Shared site fate concentrates the same expected number of preserved animals into fewer, richer sites. Specimen counts and site counts then diverge. Under evidence-based ranges, gregarious taxa are overrepresented 2.6–3.7× per death in specimens but not at all in localities. Many large-scale analyses of the dinosaur record count occurrences, which are close to localities, while museum collections and bonebed studies count specimens or minimum numbers of individuals. These two kinds of study could reach opposite conclusions about the abundance of gregarious taxa from the same record. We suggest that any abundance comparison involving gregarious taxa should state its counting unit, and where possible report both.
+The most general result is that the direction of the bias depends on the counting unit. Shared site fate concentrates the same expected number of preserved animals into fewer, richer sites. Specimen counts and site counts then diverge. Under evidence-based ranges, gregarious taxa are overrepresented 2.6–3.7× per death in specimens but not in localities (0.95–1.00× per death; 1.04–1.09× in total sites). Many large-scale analyses of the dinosaur record count occurrences, which are close to localities, while museum collections and bonebed studies count specimens or minimum numbers of individuals. These two kinds of study could reach opposite conclusions about the abundance of gregarious taxa from the same record. We suggest that any abundance comparison involving gregarious taxa should state its counting unit, and where possible report both.
 
 This divergence also makes a testable prediction. Taxa with mass-death bonebeds should show more specimens per locality than solitary taxa from the same formations, but not more localities per death. A comparison of specimens per locality within formations, using collection-level data, would test this while largely avoiding the circularity of using bonebeds to infer gregariousness.
 
@@ -200,7 +208,7 @@ The model's sensitivity is dominated by taphonomic quantities with no direct mea
 
 ### Limitations
 
-Most parameter ranges come from modern analogues, chiefly East African mammals and elk–wolf systems. Several anchors rest on secondary reports and are used only qualitatively. Both models treat predation as additive, which matters for raw counts but barely for *R*. They do not model compensatory predation, the density-dependent costs of grouping, disease transmission within herds, or collection and identification biases after discovery. Habitat is shared within a pair. The γ lower bound rests on a geometric argument rather than a measurement. The agent-based model was run on 200 points rather than the full sweep, and it shares parameter definitions with the cohort model, so it tests model structure rather than parameter choices.
+Most parameter ranges come from modern analogues, chiefly East African mammals and elk–wolf systems. Several anchors rest on secondary reports and are used only qualitatively. Both models treat predation as additive, which matters for raw counts but barely for *R*. They do not model compensatory predation, the density-dependent costs of grouping, disease transmission within herds, or collection and identification biases after discovery. Habitat is shared within a pair. The γ lower bound rests on a geometric argument rather than a measurement, and the evidence-based ranges for σ, ρ and γ were chosen after the sweeps had been run, although from external evidence. Preservation probability and discovery probability do not depend on body size or skeletal completeness, which is known to bias the Dinosaur Park Formation record against small taxa (Brown et al. 2013); because both species of a pair have the same body size, this mainly affects how results transfer across taxa of different sizes. The agent-based model was run on 200 points rather than the full sweep, and it shares parameter definitions with the cohort model, so it tests model structure rather than parameter choices.
 
 ## Conclusions
 
@@ -221,6 +229,7 @@ All code, configuration, test suites and analysis scripts are at [TODO: reposito
 
 - Behrensmeyer, A.K. 1978. Taphonomic and ecologic information from bone weathering. *Paleobiology* 4:150–162. doi:10.1017/S0094837300005820.
 - Behrensmeyer, A.K. 1988. Vertebrate preservation in fluvial channels. *Palaeogeography, Palaeoclimatology, Palaeoecology* 63:183–199. doi:10.1016/0031-0182(88)90096-X.
+- Brown, C.M., Evans, D.C., Campione, N.E., O'Brien, L.J. & Eberth, D.A. 2013. Evidence for taphonomic size bias in the Dinosaur Park Formation (Campanian, Alberta), a model Mesozoic terrestrial alluvial-paralic system. *Palaeogeography, Palaeoclimatology, Palaeoecology* 372:108–[TODO]. doi:10.1016/j.palaeo.2012.06.027.
 - Creel, S. & Winnie, J.A. 2005. Responses of elk herd size to fine-scale spatial and temporal variation in the risk of predation by wolves. *Animal Behaviour* 69:1181–1189. doi:10.1016/j.anbehav.2004.07.022.
 - Drumheller, S.K. et al. 2020. High frequencies of theropod bite marks provide evidence for feeding, scavenging, and possible cannibalism in a stressed Late Jurassic ecosystem. *PLOS ONE* 15:e0233115. doi:10.1371/journal.pone.0233115.
 - Eberth, D.A. & Getty, M.A. 2005. Ceratopsian bonebeds: occurrence, origins, and significance. In Currie, P.J. & Koppelhus, E.B. (eds), *Dinosaur Provincial Park: A Spectacular Ancient Ecosystem Revealed*. Indiana University Press. [TODO: pages; confirm editors]
@@ -237,17 +246,22 @@ All code, configuration, test suites and analysis scripts are at [TODO: reposito
 
 ---
 
-## Figures
+## Figure captions
 
-1. **Figure 1.** Model schematic: matched pair, three components, outcome *R*. (`figures/F1_schematic.png`)
-2. **Figure 2.** Distribution of point-level log *R* by scenario. (`figures/F2_logR_by_scenario.png`)
-3. **Figure 3.** Ablations: paired change in log *R* and effect kept. (`figures/F3_ablation_forest.png`)
-4. **Figure 4.** Agent-based vs cohort model, point by point. (`figures/F10_abm_crosscheck.png`)
-5. **Figure 5.** Counting unit and shared site fate. (`figures/F11_counting_unit.png`)
+**Figure 1.** Model design. Each simulation pairs a gregarious species with an otherwise identical solitary twin. Deaths from catastrophes, predation and background mortality pass through burial, destruction, preservation and discovery. The outcome *R* compares expected fossils per death between the two.
+
+**Figure 2.** Distribution of point-level *R* by scenario (log scale). Each distribution is over parameter points; dots and labels give medians. Vertical line, *R* = 1 (no bias).
+
+**Figure 3.** Ablations. Paired change in log *R* relative to the full model on the same parameter points, with 95% bootstrap CIs, and the share of the median effect each ablation keeps.
+
+**Figure 4.** Agent-based vs cohort model. Point-level *R* at 200 shared parameter points (10 replicates each); dotted line, perfect agreement.
+
+**Figure 5.** Shared site fate and the counting unit. Median gregarious ÷ solitary ratio of specimens per death (blue) and discovered sites per death (orange) as intra-site preservation correlation ρ increases; shading, 95% bootstrap CI over 5,000 points.
+
+**Figure 6.** Which mechanisms carry the bias. Share of the median effect kept when one mechanism is switched off, with independent preservation (ρ = 0) and all-or-nothing sites (ρ = 1). Filled markers, cohort model (5,000 points); open markers, agent-based model (200 points; not run for the discovery-bonus ablation). Dashed line, the pre-specified 50% threshold. Under shared site fate the bias depends almost entirely on catastrophes.
 
 ## Supplementary material
 
-- **S1.** Parameter table with sources (`config/params.yaml`); Table S1.
-- **S2.** ODD protocol for the agent-based model (`paper/ODD_abm.md`).
-- **S3.** Sobol indices (Fig. S1, `figures/F4_sobol.png`), regime map (Fig. S2, `figures/F7_regime_map.png`), group size and catastrophes (`figures/F5_groupsize_catastrophes.png`), satiation and discovery (`figures/F6_satiation_discovery.png`), β robustness (`figures/F9_beta_robustness.png`), an example run (`figures/F8_example_run.png`).
-- **S4.** σ-constrained verdicts (Table S2, `results/tables/sigma_constrained.md`), raw-count tables (`results/tables/abundance.md`), shared-site-fate tables (`results/tables/preservation_corr.md`, `evidence_ranges.md`, `verdict_shared.md`), agent-based check under shared site fate (Table S3, `results/tables/abm_shared.md`).
+- **Supplement S1.** Supplementary tables (`supplement_tables.md`): Table S1, parameter ranges and sources; Table S2, verdicts under alternative σ ranges; Table S3, agent-based check of the shared-site-fate ablations.
+- **Supplement S2.** ODD protocol for the agent-based model (`ODD_abm.md`).
+- **Supplement S3.** Supplementary figures: Fig. S1, Sobol indices; Fig. S2, regime map (satiation × predation share); Fig. S3, *R* by group size and catastrophe rate; Fig. S4, *R* by satiation and discovery exponent; Fig. S5, *R* by detectability β; Fig. S6, an example run. The full analysis report, including the first sweep with placeholder ranges and its comparison with the main sweep, is REPORT.md in the repository.

@@ -6,7 +6,7 @@
   <rdf:RDF xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:cc="http://creativecommons.org/ns#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
    <cc:Work>
     <dc:type rdf:resource="http://purl.org/dc/dcmitype/StillImage"/>
-    <dc:date>2026-12-07T17:55:40.073799</dc:date>
+    <dc:date>2026-12-07T21:59:11.600127</dc:date>
     <dc:format>image/svg+xml</dc:format>
     <dc:creator>
      <cc:Agent>
@@ -40,7 +40,7 @@ Q 11.2176 15.582528 11.2176 21.17088
 L 11.2176 100.3392 
 Q 11.2176 105.927552 17.244 105.927552 
 z
-" clip-path="url(#p3e39695f18)" style="fill: #f6f6f6; stroke: #666666; stroke-linejoin: miter"/>
+" clip-path="url(#p5d8f70d7e3)" style="fill: #f6f6f6; stroke: #666666; stroke-linejoin: miter"/>
    </g>
    <g id="patch_3">
     <path d="M 17.244 231.665472 
@@ -53,7 +53,7 @@ Q 11.2176 127.349568 11.2176 132.93792
 L 11.2176 226.07712 
 Q 11.2176 231.665472 17.244 231.665472 
 z
-" clip-path="url(#p3e39695f18)" style="fill: #f6f6f6; stroke: #666666; stroke-linejoin: miter"/>
+" clip-path="url(#p5d8f70d7e3)" style="fill: #f6f6f6; stroke: #666666; stroke-linejoin: miter"/>
    </g>
    <g id="patch_4">
     <path d="M 208.08 185.095872 
@@ -66,7 +66,7 @@ Q 202.0536 62.152128 202.0536 67.74048
 L 202.0536 179.50752 
 Q 202.0536 185.095872 208.08 185.095872 
 z
-" clip-path="url(#p3e39695f18)" style="fill: #f6f6f6; stroke: #666666; stroke-linejoin: miter"/>
+" clip-path="url(#p5d8f70d7e3)" style="fill: #f6f6f6; stroke: #666666; stroke-linejoin: miter"/>
    </g>
    <g id="patch_5">
     <path d="M 363.762 185.095872 
@@ -79,37 +79,37 @@ Q 357.7356 62.152128 357.7356 67.74048
 L 357.7356 179.50752 
 Q 357.7356 185.095872 363.762 185.095872 
 z
-" clip-path="url(#p3e39695f18)" style="fill: #f6f6f6; stroke: #666666; stroke-linejoin: miter"/>
+" clip-path="url(#p5d8f70d7e3)" style="fill: #f6f6f6; stroke: #666666; stroke-linejoin: miter"/>
    </g>
    <g id="patch_6">
     <path d="M 164.43421 64.34298 
 Q 182.969339 79.382343 200.462639 93.57637 
-" clip-path="url(#p3e39695f18)" style="fill: none; stroke: #666666; stroke-width: 1.2; stroke-linecap: round"/>
+" clip-path="url(#p5d8f70d7e3)" style="fill: none; stroke: #666666; stroke-width: 1.2; stroke-linecap: round"/>
     <path d="M 198.247467 88.688322 
 L 200.462639 93.57637 
 L 195.223098 92.415679 
 z
-" clip-path="url(#p3e39695f18)" style="fill: #666666; stroke: #666666; stroke-width: 1.2; stroke-linecap: round"/>
+" clip-path="url(#p5d8f70d7e3)" style="fill: #666666; stroke: #666666; stroke-width: 1.2; stroke-linecap: round"/>
    </g>
    <g id="patch_7">
     <path d="M 164.522487 178.366588 
 Q 182.968212 165.537883 200.31249 153.475218 
-" clip-path="url(#p3e39695f18)" style="fill: none; stroke: #666666; stroke-width: 1.2; stroke-linecap: round"/>
+" clip-path="url(#p5d8f70d7e3)" style="fill: none; stroke: #666666; stroke-width: 1.2; stroke-linecap: round"/>
     <path d="M 195.001503 154.245552 
 L 200.31249 153.475218 
 L 197.742166 158.186208 
 z
-" clip-path="url(#p3e39695f18)" style="fill: #666666; stroke: #666666; stroke-width: 1.2; stroke-linecap: round"/>
+" clip-path="url(#p5d8f70d7e3)" style="fill: #666666; stroke: #666666; stroke-width: 1.2; stroke-linecap: round"/>
    </g>
    <g id="patch_8">
     <path d="M 325.590018 123.624 
 Q 341.163469 123.624 355.395278 123.624 
-" clip-path="url(#p3e39695f18)" style="fill: none; stroke: #666666; stroke-width: 1.2; stroke-linecap: round"/>
+" clip-path="url(#p5d8f70d7e3)" style="fill: none; stroke: #666666; stroke-width: 1.2; stroke-linecap: round"/>
     <path d="M 350.595278 121.224 
 L 355.395278 123.624 
 L 350.595278 126.024 
 z
-" clip-path="url(#p3e39695f18)" style="fill: #666666; stroke: #666666; stroke-width: 1.2; stroke-linecap: round"/>
+" clip-path="url(#p5d8f70d7e3)" style="fill: #666666; stroke: #666666; stroke-width: 1.2; stroke-linecap: round"/>
    </g>
    <g id="text_1">
     <text style="font-weight: 700; font-size: 10px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: start; fill: #191919" x="19.755" y="35.754757" transform="rotate(-0 19.755 35.754757)">Model C: stressors</text>
@@ -164,7 +164,7 @@ z
   </g>
  </g>
  <defs>
-  <clipPath id="p3e39695f18">
+  <clipPath id="p5d8f70d7e3">
    <rect x="7.2" y="7.2" width="502.2" height="232.848"/>
   </clipPath>
  </defs>

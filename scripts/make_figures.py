@@ -9,6 +9,7 @@ F4 Sobol indices               F9 robustness: R vs detectability beta
 F5 group size x catastrophes heatmap
 """
 
+import re
 import sys
 from pathlib import Path
 
@@ -59,9 +60,28 @@ def style() -> None:
     })
 
 
+# Manuscript numbering (paper/manuscript.md). Journal copies drop the in-figure title (the caption
+# carries it) and are written at 300 dpi to paper/figures/.
+PAPER = {"F1_schematic": "Fig1", "F2_logR_by_scenario": "Fig2", "F3_ablation_forest": "Fig3",
+         "F10_abm_crosscheck": "Fig4", "F11_counting_unit": "Fig5", "F12_mechanisms_shared": "Fig6",
+         "F4_sobol": "FigS1", "F7_regime_map": "FigS2", "F5_groupsize_catastrophes": "FigS3",
+         "F6_satiation_discovery": "FigS4", "F9_beta_robustness": "FigS5", "F8_example_run": "FigS6"}
+PAPER_DIR = FIG.parent / "paper" / "figures"
+
+
 def save(fig, name: str) -> None:
     for ext in ("png", "svg"):
         fig.savefig(FIG / f"{name}.{ext}")
+    if name in PAPER:
+        PAPER_DIR.mkdir(parents=True, exist_ok=True)
+        for ax in fig.axes:  # drop only the "Fn." figure titles; keep panel titles
+            for loc in ("left", "center", "right"):
+                if re.match(r"F\d+\.", ax.get_title(loc=loc)):
+                    ax.set_title("", loc=loc)
+        if fig._suptitle is not None and re.match(r"F\d+\.", fig._suptitle.get_text()):
+            fig._suptitle.set_text("")
+        for ext, kw in (("png", {"dpi": 300}), ("pdf", {})):
+            fig.savefig(PAPER_DIR / f"{PAPER[name]}.{ext}", **kw)
     plt.close(fig)
     print("wrote", name)
 
@@ -99,7 +119,7 @@ def f1_schematic() -> None:
 
 def f2_violin(pts: dict) -> None:
     order = [s for s in SCENARIOS if s in pts]
-    fig, ax = plt.subplots(figsize=(8, 5))
+    fig, ax = plt.subplots(figsize=(7, 4.8))
     data = [pts[s]["log_R"].dropna().to_numpy() for s in order]
     parts = ax.violinplot(data, orientation="horizontal", showextrema=False, widths=0.8)
     for body in parts["bodies"]:
@@ -241,12 +261,21 @@ def f8_example() -> None:
     greg, sol = simulate_pair(m["group_size"], m["population"], m["predation"], m["stressors"],
                               np.random.default_rng(7))
     years = np.arange(len(greg.population))
-    fig, axes = plt.subplots(1, 3, figsize=(12, 3.6))
+    fig, axes = plt.subplots(3, 1, figsize=(6.8, 8.4))
     for ax, attr, title in ((axes[0], "population", "Prey population"), (axes[1], "predators", "Predators")):
+        ends = []
         for rec, c, name in ((greg, BLUE, f"gregarious (g = {m['group_size']})"), (sol, ORANGE, "solitary")):
             series = getattr(rec, attr)
             ax.plot(years, series, color=c, lw=2)
-            ax.text(years[-1] + 3, series[-10:].mean(), name, color=INK, fontsize=8, va="center")
+            ends.append([series[-10:].mean(), name])
+        lo, hi = ax.get_ylim()
+        gap = 0.08 * (hi - lo)  # keep the two end labels apart
+        if abs(ends[0][0] - ends[1][0]) < gap:
+            mid = (ends[0][0] + ends[1][0]) / 2
+            top, bottom = sorted(ends, key=lambda e: -e[0])
+            top[0], bottom[0] = mid + gap / 2, mid - gap / 2
+        for yv, name in ends:
+            ax.text(years[-1] + 3, yv, name, color=INK, fontsize=8, va="center")
         ax.axvspan(0, m["population"].burn_in_years, color=GRID, alpha=0.6, lw=0)
         ax.set_xlim(0, years[-1] + 70)
         ax.set_title(title)
@@ -344,6 +373,53 @@ def f11_counting_unit() -> None:
     save(fig, "F11_counting_unit")
 
 
+def _kept(base: Path, full: str, ablated: str, ids=None) -> float:
+    """Median log R of an ablation over the full model's, on the same points."""
+    def pts(name):
+        d = pd.read_parquet(base / name, columns=["point_id", "error", "log_R"])
+        s = d[d["error"].isna()].groupby("point_id")["log_R"].mean().dropna()
+        return s if ids is None else s.reindex(ids).dropna()
+    f, a = pts(full), pts(ablated)
+    c = f.index.intersection(a.index)
+    return a[c].median() / f[c].median()
+
+
+def f12_mechanisms_shared() -> None:
+    """Effect kept under each ablation, independent (rho 0) vs all-or-nothing sites (rho 1)."""
+    need = [RESULTS / "P2_rho1_S2a_no_catastrophes", RESULTS / "abm" / "P2_rho1_S2a_no_catastrophes"]
+    if not all(n.exists() for n in need):
+        return
+    abl = [("No catastrophes", "S2a_no_catastrophes", "P2_rho1_S2a_no_catastrophes"),
+           ("No discovery bonus", "S2c_no_discovery_bonus", "S2c_no_discovery_bonus"),
+           ("No scavenger satiation", "S2b_no_satiation", "P2_rho1_S2b_no_satiation"),
+           ("No group effect on predation", "S2d_no_predation_effects", "P2_rho1_S2d_no_predation_effects")]
+    abm = RESULTS / "abm"
+    fig, ax = plt.subplots(figsize=(6.6, 3.4))
+    y = np.arange(len(abl))
+    for dy, color, label, full, col, abm_full in ((-0.12, BLUE, "independent preservation (ρ = 0)", "S1_full", 1, "S1_full"),
+                                                    (0.12, ORANGE, "all-or-nothing sites (ρ = 1)", "P1_rho1", 2, "P1_rho1")):
+        coh = [_kept(RESULTS, full, a[col]) for a in abl]
+        ax.scatter(coh, y + dy, s=64, color=color, edgecolor="white", linewidth=1.5, zorder=3, label=label + ", cohort")
+        ab = [(_kept(abm, abm_full, a[col]) if (abm / a[col]).exists() else np.nan) for a in abl]
+        ax.scatter(ab, y + dy, s=64, facecolor="none", edgecolor=color, linewidth=1.6, zorder=4, label=label + ", agent-based")
+        for yi, v, w in zip(y, coh, ab):
+            x = np.nanmax([v, w]) + 0.03
+            if v < 0.5 < x + 0.06:  # would hit the threshold line: label just above the marker instead
+                ax.text(v, yi + dy - 0.13, f"{v:.0%}", ha="center", va="bottom", fontsize=8, color=INK)
+            else:
+                ax.text(x, yi + dy, f"{v:.0%}", va="center", fontsize=8, color=INK)
+    ax.axvline(0.5, color=INK2, lw=1, ls="--")
+    ax.text(0.51, -0.55, "50% threshold", fontsize=8, color=INK2, va="bottom")
+    ax.set_ylim(len(abl) - 0.55, -0.7)
+    ax.set_yticks(y, [a[0] for a in abl])
+    ax.set_xlim(0, 1.08)
+    ax.xaxis.set_major_formatter(plt.FuncFormatter(lambda v, _: f"{v:.0%}"))
+    ax.set_xlabel("Share of the median effect kept when the mechanism is switched off")
+    ax.legend(loc="upper center", bbox_to_anchor=(0.45, -0.22), ncol=2, frameon=False, fontsize=8)
+    ax.set_title("F12. Under shared site fate the bias rests on mass death")
+    save(fig, "F12_mechanisms_shared")
+
+
 def main() -> None:
     FIG.mkdir(exist_ok=True)
     style()
@@ -359,6 +435,7 @@ def main() -> None:
     f9_beta(pts["S1_full"])  # v2: S1 itself spans beta 0–1.5
     f10_abm()
     f11_counting_unit()
+    f12_mechanisms_shared()
 
 
 if __name__ == "__main__":
