@@ -221,7 +221,7 @@ Most parameter ranges come from modern analogues, chiefly East African mammals a
 
 ## Data availability
 
-All code, configuration, test suites and analysis scripts are at [TODO: repository URL; Zenodo DOI]. Every table and figure can be regenerated from the commands listed in the repository's REPORT.md ("Reproduce").
+All code, configuration, test suites and analysis scripts are at [TODO: repository URL; Zenodo DOI]. Every table and figure can be regenerated from the commands listed in the repository's REPORT.md ("Reproduce"). Occurrence data for the pilot in the Discussion were downloaded from the Paleobiology Database (paleobiodb.org; CC BY 4.0) on 7 December 2026; the query is given in `scripts/pbdb_pilot.py`.
 
 ## Acknowledgments
 
