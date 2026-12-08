@@ -1,6 +1,6 @@
 Anmol Deepak
 
-Independent researcher, Coppell, Texas, U.S.A.
+Independent researcher, Coppell, Texas 75019, U.S.A.
 
 anmoldeepak.cs@gmail.com · ORCID 0009-0008-1826-1328
 
