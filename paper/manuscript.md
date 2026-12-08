@@ -231,7 +231,7 @@ All code, configuration, test suites and analysis scripts are at [TODO: reposito
 
 ## Acknowledgments
 
-I thank the contributors to the Paleobiology Database for the occurrence data used in the pilot analysis. [TODO: add any people or funding to thank.]
+I thank the contributors to the Paleobiology Database for the occurrence data used in the pilot analysis.
 
 **Use of AI tools.** Model code, simulation analyses and drafts of this manuscript were produced with the assistance of Claude (Anthropic), an AI system. The author designed the study questions, directed and reviewed all analyses, and takes full responsibility for the content. All code and results are publicly available for checking (see Data availability).
 
