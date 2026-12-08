@@ -6,3 +6,4 @@ results/*.parquet
 results/**/*.parquet
 .DS_Store
 archive/**/*.parquet
+data/raw/
