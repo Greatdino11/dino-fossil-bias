@@ -1,6 +1,6 @@
 # Are gregarious dinosaurs overrepresented in the fossil record? A simulation re-test
 
-*Report v2.5, 2026-12-07. This version uses literature-based parameter ranges, constrains scavenger satiation with field evidence (§5.1), adds an independent agent-based cross-check (§6), reports raw fossil counts alongside fossils per death (§3.1), tests shared site fate and occurrence counts (§5.3), narrows ρ and γ with field and literature evidence (§5.4), and applies the full pre-registered verdict under shared site fate (§5.5). The v1 report, which used placeholder ranges, is in `archive/v1/REPORT.md`. Everything here can be reproduced from this repository (see "Reproduce" at the end).*
+*Report v2.6, 2026-12-07. This version uses literature-based parameter ranges, constrains scavenger satiation with field evidence (§5.1), adds an independent agent-based cross-check (§6), reports raw fossil counts alongside fossils per death (§3.1), tests shared site fate and occurrence counts (§5.3), narrows ρ and γ with field and literature evidence (§5.4), and applies the full pre-registered verdict under shared site fate (§5.5). The v1 report, which used placeholder ranges, is in `archive/v1/REPORT.md`. Everything here can be reproduced from this repository (see "Reproduce" at the end).*
 
 ## In plain terms
 
@@ -23,7 +23,7 @@ The field evidence we could find favours that all-or-nothing case and says that 
 - **An independent agent-based model reproduces the result.** On 200 shared points it has persistent herds, spatial catastrophes, discrete predator attacks and month-by-month carcass fates. Median R is 1.147 vs the cohort model's 1.149, the point-by-point correlation is r = 0.96, and the effect kept under each ablation matches within 0–9 points (§6).
 - **On raw fossil counts the effect is larger but even more dependent on predation (§3.1).** The gregarious species also keeps a 23% larger population, because it loses fewer animals to predators. So its total fossil count is a median **1.26×** the solitary twin's (R > 1.1 at 74% of points; 1.30× and 80% with σ constrained). That clears the 75% bar. But switching off the group effect on predation leaves only 16% of it, so the verdict is still partially replicates.
 - **Shared site fate changes the picture, and the direction depends on the counting unit (§5.3).** If carcasses buried together are preserved or lost together, the specimens-per-death bias jumps to 1.6–1.9×, with R > 1.1 at 86–89% of points. But the bias in *occurrences* (sites per death) reverses to 0.89–0.94. The specimen gain runs almost entirely through the bonebed discovery bonus γ. Neither ρ nor γ has been measured directly.
-- **The evidence on ρ and γ points to the strong-specimen corner (§5.4).** Mass-death bonebeds and depositional control of preservation favour ρ = 0.5–1. Float prospecting, detection theory and outcrop geometry favour γ = 0.5–1. On those ranges, with σ 0–0.4, specimens per death are **2.6× (ρ 0.5) to 3.7× (ρ 1)** with R > 1.1 at 97–99% of points. Sites per death are **1.00 and 0.95**, so occurrence counts show no bias. Under the full pre-registered verdict (§5.5) the null check passes, but removing catastrophes leaves only 4–11% of the effect, so the verdict is still **partially replicates**: under shared site fate the bias is a mass-death effect, not a general property of herds.
+- **The evidence on ρ and γ points to the strong-specimen corner (§5.4).** Mass-death bonebeds and depositional control of preservation favour ρ = 0.5–1. Float prospecting, detection theory and outcrop geometry favour γ = 0.5–1. On those ranges, with σ 0–0.4, specimens per death are **2.6× (ρ 0.5) to 3.7× (ρ 1)** with R > 1.1 at 97–99% of points. Sites per death are **1.00 and 0.95**, so occurrence counts show no bias. Under the full pre-registered verdict (§5.5, confirmed by the agent-based model) the null check passes, but removing catastrophes leaves only 4–11% of the effect, so the verdict is still **partially replicates**: under shared site fate the bias is a mass-death effect, not a general property of herds.
 - **Why v2 is weaker than v1 (R 1.28 → 1.12).** The literature pass mainly slowed carcass destruction: dinosaur bones weathered over years, not weeks, because theropods rarely crushed bone. Slow destruction lets scattered solitary carcasses get buried too, so the advantage of dying in a cluster shrinks.
 
 **One-line version:** *gregarious species are expected to be modestly overrepresented per death when group living protects against predators and carcass piles satiate scavengers; outside those conditions the bias is small, absent or reversed. In raw fossil counts it may reach about 30%, if herd living also raises population size. If bonebeds are preserved as all-or-nothing units, the specimen bias roughly doubles while the occurrence (locality) bias reverses, so the answer depends on what is counted. The available evidence favours that last case.*
@@ -360,6 +360,18 @@ To score §5.3–5.4 against the full pre-registered rules, we reran the null ch
 - **The mechanisms swap.** With independent preservation, predation and catastrophes carried the effect, with satiation and the discovery bonus each worth about a quarter (§4). Under shared site fate, predation and satiation hardly matter (82–93% kept without them). Almost everything comes from **catastrophes together with the discovery bonus**: mass deaths create rich, all-or-nothing sites, and rich sites are easier to find. Removing either one leaves 4–18%.
 - **So the verdict stays "partially replicates"**, now for a single-assumption reason rather than a weak share. The bias is large and nearly universal *given* that herds die together in catastrophes and that richer beds are found more often. It is not a general consequence of living in groups.
 
+**The agent-based model confirms it.** On the cross-check's 200 points at ρ = 1 (8,000 more runs, 0 errors; `scripts/abm_shared.py`, `results/tables/abm_shared.md`):
+
+| Same 200 points, ρ = 1 | Agent-based | Cohort | r |
+|---|---|---|---|
+| Full model, median R | 2.07 | 1.93 | 0.99 |
+| Null, median R | 1.000 | 1.000 | — |
+| Effect kept, no catastrophes | **7%** | **8%** | 0.86 |
+| Effect kept, no satiation | 85% | 80% | 0.99 |
+| Effect kept, no group effect on predation | 82% | 90% | 0.98 |
+
+So the swap to a mass-death effect is not an artifact of the cohort model's structure.
+
 ## 6. Independent cross-check: an agent-based model
 
 Every number above comes from one cohort model. A result can be an artifact of how a model is built, so we wrote a second, independent implementation (`src/dinosim/abm.py`, PLAN Phase 6). It answers the same question from the same parameter rows, but replaces the cohort model's main shortcuts with explicit agents:
@@ -484,6 +496,7 @@ uv run python scripts/run_sweep.py P2_rho1_S0_null P2_rho1_S2a_no_catastrophes P
     P2_rho1_S2d_no_predation_effects P2_rho05_S0_null P2_rho05_S2a_no_catastrophes \
     P2_rho05_S2b_no_satiation P2_rho05_S2d_no_predation_effects
 uv run python scripts/verdict_shared.py          # pre-registered verdict under shared site fate
+uv run python scripts/abm_shared.py run && uv run python scripts/abm_shared.py compare   # ABM check (~50 min)
 uv run python scripts/preservation_corr.py analyze
 uv run python scripts/crosscheck_abm.py run      # agent-based cross-check (~1 h)
 uv run python scripts/crosscheck_abm.py compare

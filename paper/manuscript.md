@@ -163,7 +163,7 @@ On these ranges (γ 0.5–1 with σ 0–0.4; 1,094 points), gregarious species l
 
 ### Under shared site fate, the bias is a mass-death effect
 
-To apply the full criteria under shared site fate, we reran the null and the ablations at ρ = 0.5 and 1 (Table 3). The null check passes in every case. But the mechanisms swap. Predation and satiation, central with independent preservation, now matter little: 82–93% of the effect remains without either. Almost all of it comes from catastrophes together with the discovery bonus. Without catastrophes, only 4–11% remains; without the discovery bonus, 9–18%. The verdict therefore stays *partially replicates*, now because the effect depends on a single mechanism. [TODO after ABM check: The agent-based model confirms this at ρ = 1: …]
+To apply the full criteria under shared site fate, we reran the null and the ablations at ρ = 0.5 and 1 (Table 3). The null check passes in every case. But the mechanisms swap. Predation and satiation, central with independent preservation, now matter little: 82–93% of the effect remains without either. Almost all of it comes from catastrophes together with the discovery bonus. Without catastrophes, only 4–11% remains; without the discovery bonus, 9–18%. The verdict therefore stays *partially replicates*, now because the effect depends on a single mechanism. The agent-based model confirms this at ρ = 1 on its 200 points (Table S3). Its null gives *R* = 1.000. Without catastrophes it keeps 7% of the effect (cohort 8%); without satiation, 85% (cohort 80%); and without the group effect on predation, 82% (cohort 90%). Point-level correlations between the models are *r* = 0.86–0.99.
 
 **Table 3.** Pre-registered criteria under shared site fate, specimens per death.
 
@@ -250,4 +250,4 @@ All code, configuration, test suites and analysis scripts are at [TODO: reposito
 - **S1.** Parameter table with sources (`config/params.yaml`); Table S1.
 - **S2.** ODD protocol for the agent-based model (`paper/ODD_abm.md`).
 - **S3.** Sobol indices (Fig. S1, `figures/F4_sobol.png`), regime map (Fig. S2, `figures/F7_regime_map.png`), group size and catastrophes (`figures/F5_groupsize_catastrophes.png`), satiation and discovery (`figures/F6_satiation_discovery.png`), β robustness (`figures/F9_beta_robustness.png`), an example run (`figures/F8_example_run.png`).
-- **S4.** σ-constrained verdicts (Table S2, `results/tables/sigma_constrained.md`), raw-count tables (`results/tables/abundance.md`), shared-site-fate tables (`results/tables/preservation_corr.md`, `evidence_ranges.md`, `verdict_shared.md`).
+- **S4.** σ-constrained verdicts (Table S2, `results/tables/sigma_constrained.md`), raw-count tables (`results/tables/abundance.md`), shared-site-fate tables (`results/tables/preservation_corr.md`, `evidence_ranges.md`, `verdict_shared.md`), agent-based check under shared site fate (Table S3, `results/tables/abm_shared.md`).
