@@ -1,12 +1,12 @@
 <?xml version="1.0" encoding="utf-8" standalone="no"?>
 <!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
   "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
-<svg xmlns:xlink="http://www.w3.org/1999/xlink" width="516.6pt" height="247.248pt" viewBox="0 0 516.6 247.248" xmlns="http://www.w3.org/2000/svg" version="1.1">
+<svg xmlns:xlink="http://www.w3.org/1999/xlink" width="519.023119pt" height="247.248pt" viewBox="0 0 519.023119 247.248" xmlns="http://www.w3.org/2000/svg" version="1.1">
  <metadata>
   <rdf:RDF xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:cc="http://creativecommons.org/ns#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
    <cc:Work>
     <dc:type rdf:resource="http://purl.org/dc/dcmitype/StillImage"/>
-    <dc:date>2026-12-07T21:59:11.600127</dc:date>
+    <dc:date>2026-12-07T23:17:06.645546</dc:date>
     <dc:format>image/svg+xml</dc:format>
     <dc:creator>
      <cc:Agent>
@@ -22,8 +22,8 @@
  <g id="figure_1">
   <g id="patch_1">
    <path d="M 0 247.248 
-L 516.6 247.248 
-L 516.6 0 
+L 519.023119 247.248 
+L 519.023119 0 
 L 0 0 
 z
 " style="fill: #ffffff"/>
@@ -40,7 +40,7 @@ Q 11.2176 15.582528 11.2176 21.17088
 L 11.2176 100.3392 
 Q 11.2176 105.927552 17.244 105.927552 
 z
-" clip-path="url(#p5d8f70d7e3)" style="fill: #f6f6f6; stroke: #666666; stroke-linejoin: miter"/>
+" clip-path="url(#pb21ffdbebc)" style="fill: #f6f6f6; stroke: #666666; stroke-linejoin: miter"/>
    </g>
    <g id="patch_3">
     <path d="M 17.244 231.665472 
@@ -53,7 +53,7 @@ Q 11.2176 127.349568 11.2176 132.93792
 L 11.2176 226.07712 
 Q 11.2176 231.665472 17.244 231.665472 
 z
-" clip-path="url(#p5d8f70d7e3)" style="fill: #f6f6f6; stroke: #666666; stroke-linejoin: miter"/>
+" clip-path="url(#pb21ffdbebc)" style="fill: #f6f6f6; stroke: #666666; stroke-linejoin: miter"/>
    </g>
    <g id="patch_4">
     <path d="M 208.08 185.095872 
@@ -66,50 +66,50 @@ Q 202.0536 62.152128 202.0536 67.74048
 L 202.0536 179.50752 
 Q 202.0536 185.095872 208.08 185.095872 
 z
-" clip-path="url(#p5d8f70d7e3)" style="fill: #f6f6f6; stroke: #666666; stroke-linejoin: miter"/>
+" clip-path="url(#pb21ffdbebc)" style="fill: #f6f6f6; stroke: #666666; stroke-linejoin: miter"/>
    </g>
    <g id="patch_5">
-    <path d="M 363.762 185.095872 
-L 499.356 185.095872 
-Q 505.3824 185.095872 505.3824 179.50752 
-L 505.3824 67.74048 
-Q 505.3824 62.152128 499.356 62.152128 
-L 363.762 62.152128 
-Q 357.7356 62.152128 357.7356 67.74048 
-L 357.7356 179.50752 
-Q 357.7356 185.095872 363.762 185.095872 
+    <path d="M 378.828 185.095872 
+L 501.867 185.095872 
+Q 507.8934 185.095872 507.8934 179.50752 
+L 507.8934 67.74048 
+Q 507.8934 62.152128 501.867 62.152128 
+L 378.828 62.152128 
+Q 372.8016 62.152128 372.8016 67.74048 
+L 372.8016 179.50752 
+Q 372.8016 185.095872 378.828 185.095872 
 z
-" clip-path="url(#p5d8f70d7e3)" style="fill: #f6f6f6; stroke: #666666; stroke-linejoin: miter"/>
+" clip-path="url(#pb21ffdbebc)" style="fill: #f6f6f6; stroke: #666666; stroke-linejoin: miter"/>
    </g>
    <g id="patch_6">
     <path d="M 164.43421 64.34298 
 Q 182.969339 79.382343 200.462639 93.57637 
-" clip-path="url(#p5d8f70d7e3)" style="fill: none; stroke: #666666; stroke-width: 1.2; stroke-linecap: round"/>
+" clip-path="url(#pb21ffdbebc)" style="fill: none; stroke: #666666; stroke-width: 1.2; stroke-linecap: round"/>
     <path d="M 198.247467 88.688322 
 L 200.462639 93.57637 
 L 195.223098 92.415679 
 z
-" clip-path="url(#p5d8f70d7e3)" style="fill: #666666; stroke: #666666; stroke-width: 1.2; stroke-linecap: round"/>
+" clip-path="url(#pb21ffdbebc)" style="fill: #666666; stroke: #666666; stroke-width: 1.2; stroke-linecap: round"/>
    </g>
    <g id="patch_7">
     <path d="M 164.522487 178.366588 
 Q 182.968212 165.537883 200.31249 153.475218 
-" clip-path="url(#p5d8f70d7e3)" style="fill: none; stroke: #666666; stroke-width: 1.2; stroke-linecap: round"/>
+" clip-path="url(#pb21ffdbebc)" style="fill: none; stroke: #666666; stroke-width: 1.2; stroke-linecap: round"/>
     <path d="M 195.001503 154.245552 
 L 200.31249 153.475218 
 L 197.742166 158.186208 
 z
-" clip-path="url(#p5d8f70d7e3)" style="fill: #666666; stroke: #666666; stroke-width: 1.2; stroke-linecap: round"/>
+" clip-path="url(#pb21ffdbebc)" style="fill: #666666; stroke: #666666; stroke-width: 1.2; stroke-linecap: round"/>
    </g>
    <g id="patch_8">
-    <path d="M 325.590018 123.624 
-Q 341.163469 123.624 355.395278 123.624 
-" clip-path="url(#p5d8f70d7e3)" style="fill: none; stroke: #666666; stroke-width: 1.2; stroke-linecap: round"/>
-    <path d="M 350.595278 121.224 
-L 355.395278 123.624 
-L 350.595278 126.024 
+    <path d="M 325.587566 123.624 
+Q 348.697628 123.624 370.466049 123.624 
+" clip-path="url(#pb21ffdbebc)" style="fill: none; stroke: #666666; stroke-width: 1.2; stroke-linecap: round"/>
+    <path d="M 365.666049 121.224 
+L 370.466049 123.624 
+L 365.666049 126.024 
 z
-" clip-path="url(#p5d8f70d7e3)" style="fill: #666666; stroke: #666666; stroke-width: 1.2; stroke-linecap: round"/>
+" clip-path="url(#pb21ffdbebc)" style="fill: #666666; stroke: #666666; stroke-width: 1.2; stroke-linecap: round"/>
    </g>
    <g id="text_1">
     <text style="font-weight: 700; font-size: 10px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: start; fill: #191919" x="19.755" y="35.754757" transform="rotate(-0 19.755 35.754757)">Model C: stressors</text>
@@ -139,13 +139,13 @@ z
     <text style="font-size: 8.5px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; fill: #666666" transform="translate(210.591 135.952141)">shared catastrophe draws</text>
    </g>
    <g id="text_7">
-    <text style="font-weight: 700; font-size: 10px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: start; fill: #191919" x="366.273" y="82.324357" transform="rotate(-0 366.273 82.324357)">Model A: taphonomy</text>
+    <text style="font-weight: 700; font-size: 10px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: start; fill: #191919" x="381.339" y="82.324357" transform="rotate(-0 381.339 82.324357)">Model A: taphonomy</text>
    </g>
    <g id="text_8">
-    <text style="font-size: 8.5px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; fill: #666666" transform="translate(366.273 100.252141)">burial vs scavenging race</text>
-    <text style="font-size: 8.5px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; fill: #666666" transform="translate(366.273 112.152141)">per death cluster</text>
-    <text style="font-size: 8.5px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; fill: #666666" transform="translate(366.273 124.052141)">satiation σ, discovery γ</text>
-    <text style="font-size: 8.5px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; fill: #666666" transform="translate(366.273 135.952141)">→ expected specimens</text>
+    <text style="font-size: 8.5px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; fill: #666666" transform="translate(381.339 100.252141)">burial vs scavenging race</text>
+    <text style="font-size: 8.5px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; fill: #666666" transform="translate(381.339 112.152141)">per death cluster</text>
+    <text style="font-size: 8.5px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; fill: #666666" transform="translate(381.339 124.052141)">satiation σ, discovery γ</text>
+    <text style="font-size: 8.5px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; fill: #666666" transform="translate(381.339 135.952141)">→ expected specimens</text>
    </g>
    <g id="text_9">
     <text style="font-size: 8px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: start; fill: #666666" x="167.904" y="53.7696" transform="rotate(-0 167.904 53.7696)">mass deaths</text>
@@ -154,17 +154,17 @@ z
     <text style="font-size: 8px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: start; fill: #666666" x="167.904" y="193.4784" transform="rotate(-0 167.904 193.4784)">kills</text>
    </g>
    <g id="text_11">
-    <text style="font-size: 8px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; fill: #666666" transform="translate(329.608 107.036372)">death</text>
-    <text style="font-size: 8px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; fill: #666666" transform="translate(325.476125 116.63856)">clusters</text>
+    <text style="font-size: 8px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; fill: #666666" transform="translate(337.141 107.036372)">death</text>
+    <text style="font-size: 8px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; fill: #666666" transform="translate(333.009125 116.63856)">clusters</text>
    </g>
    <g id="text_12">
-    <text style="font-size: 8.5px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; fill: #191919" transform="translate(359.832281 194.918476)">R = fossils per death (gregarious)</text>
-    <text style="font-size: 8.5px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; fill: #191919" transform="translate(364.378453 205.1208)">     ÷ fossils per death (solitary)</text>
+    <text style="font-size: 8.5px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; fill: #191919" transform="translate(368.369681 194.918476)">R = fossils per death (gregarious)</text>
+    <text style="font-size: 8.5px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; fill: #191919" transform="translate(372.915853 205.1208)">     ÷ fossils per death (solitary)</text>
    </g>
   </g>
  </g>
  <defs>
-  <clipPath id="p5d8f70d7e3">
+  <clipPath id="pb21ffdbebc">
    <rect x="7.2" y="7.2" width="502.2" height="232.848"/>
   </clipPath>
  </defs>

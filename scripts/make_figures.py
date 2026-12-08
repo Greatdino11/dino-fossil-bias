@@ -16,6 +16,7 @@ from pathlib import Path
 import matplotlib
 
 matplotlib.use("Agg")
+import matplotlib.text  # noqa: E402
 import matplotlib.pyplot as plt  # noqa: E402
 import numpy as np  # noqa: E402
 import pandas as pd  # noqa: E402
@@ -31,9 +32,10 @@ FIG = Path(__file__).resolve().parents[1] / "figures"
 # Reference palette (dataviz skill): categorical slots in fixed order, recessive inks.
 BLUE, ORANGE = "#257de0", "#f47230"  # slot 1 = gregarious, slot 2 = solitary (validated pair)
 INK, INK2, GRID = "#191919", "#666666", "#e4e4e4"
-# Diverging blue <-> red with a neutral gray midpoint at R = 1 (log R = 0).
+# Diverging blue <-> orange with a neutral gray midpoint at R = 1 (log R = 0). Not blue <-> red:
+# Paleobiology's figure guide asks authors to avoid red/blue, red/green, blue/green and blue/yellow.
 DIVERGING = LinearSegmentedColormap.from_list(
-    "r_div", ["#0f4a96", "#519ced", "#efefef", "#f08a8b", "#a8262a"])
+    "r_div", ["#0f4a96", "#519ced", "#efefef", "#f7a26a", "#b8470f"])
 # Sequential single hue (blue, light -> dark) for shares.
 SEQUENTIAL = LinearSegmentedColormap.from_list("seq", ["#cce3fd", "#6aabf1", "#2370cd", "#0e3d7e"])
 
@@ -56,7 +58,7 @@ def style() -> None:
         "xtick.color": INK2, "ytick.color": INK2, "axes.spines.top": False, "axes.spines.right": False,
         "axes.grid": True, "grid.color": GRID, "grid.linewidth": 0.6, "axes.axisbelow": True,
         "axes.titleweight": "bold", "axes.titlesize": 11, "axes.titlelocation": "left",
-        "figure.dpi": 150, "savefig.bbox": "tight", "svg.fonttype": "none",
+        "figure.dpi": 150, "savefig.bbox": "tight", "svg.fonttype": "none", "pdf.fonttype": 42,
     })
 
 
@@ -64,9 +66,25 @@ def style() -> None:
 # carries it) and are written at 300 dpi to paper/figures/.
 PAPER = {"F1_schematic": "Fig1", "F2_logR_by_scenario": "Fig2", "F3_ablation_forest": "Fig3",
          "F10_abm_crosscheck": "Fig4", "F11_counting_unit": "Fig5", "F12_mechanisms_shared": "Fig6",
-         "F4_sobol": "FigS1", "F7_regime_map": "FigS2", "F5_groupsize_catastrophes": "FigS3",
-         "F6_satiation_discovery": "FigS4", "F9_beta_robustness": "FigS5", "F8_example_run": "FigS6"}
+         "F4_sobol": "SupplementaryFigure1", "F7_regime_map": "SupplementaryFigure2", "F5_groupsize_catastrophes": "SupplementaryFigure3",
+         "F6_satiation_discovery": "SupplementaryFigure4", "F9_beta_robustness": "SupplementaryFigure5", "F8_example_run": "SupplementaryFigure6"}
 PAPER_DIR = FIG.parent / "paper" / "figures"
+# Paleobiology figure guide: printed at most two columns (18 cm) wide; text sans serif, not bold,
+# and at least 8 pt at final size.
+PRINT_WIDTH_IN, MIN_PT = 18 / 2.54, 8.0
+
+
+def _journal_text(fig) -> None:
+    """Enlarge any text that would print below MIN_PT at two-column width, and unbold it."""
+    fig.canvas.draw()
+    width = fig.get_tightbbox().width  # inches, as saved with bbox="tight"
+    scale = min(1.0, PRINT_WIDTH_IN / width)
+    for txt in fig.findobj(matplotlib.text.Text):
+        if not txt.get_text():
+            continue
+        txt.set_fontweight("normal")
+        if txt.get_fontsize() * scale < MIN_PT:
+            txt.set_fontsize(MIN_PT / scale)
 
 
 def save(fig, name: str) -> None:
@@ -80,6 +98,7 @@ def save(fig, name: str) -> None:
                     ax.set_title("", loc=loc)
         if fig._suptitle is not None and re.match(r"F\d+\.", fig._suptitle.get_text()):
             fig._suptitle.set_text("")
+        _journal_text(fig)
         for ext, kw in (("png", {"dpi": 300}), ("pdf", {})):
             fig.savefig(PAPER_DIR / f"{PAPER[name]}.{ext}", **kw)
     plt.close(fig)
@@ -106,14 +125,14 @@ def f1_schematic() -> None:
     box(0.1, 2.9, 3.0, 1.9, "Model C: stressors", "floods, droughts, ash, disease\nhit whole groups at once\nequal expected deaths;\nonly clustering differs")
     box(0.1, 0.2, 3.0, 2.2, "Model B: predation", "per-capita hazard\na·P·g^(β−1)·v(g)\npredator numbers respond\nto kills (calibrated)")
     box(3.9, 1.2, 2.4, 2.6, "Population loop", "200 years, yearly steps\ngregarious twin (group g)\nvs solitary twin (g = 1)\nshared catastrophe draws")
-    box(7.0, 1.2, 2.9, 2.6, "Model A: taphonomy", "burial vs scavenging race\nper death cluster\nsatiation σ, discovery γ\n→ expected specimens")
+    box(7.3, 1.2, 2.65, 2.6, "Model A: taphonomy", "burial vs scavenging race\nper death cluster\nsatiation σ, discovery γ\n→ expected specimens")
     arrow((3.1, 3.8), (3.9, 3.1))
     arrow((3.1, 1.3), (3.9, 1.9))
     ax.text(3.2, 4.0, "mass deaths", fontsize=8, color=INK2)
     ax.text(3.2, 1.0, "kills", fontsize=8, color=INK2)
-    arrow((6.3, 2.5), (7.0, 2.5))
-    ax.text(6.65, 2.65, "death\nclusters", ha="center", fontsize=8, color=INK2)
-    ax.text(8.45, 0.75, "R = fossils per death (gregarious)\n     ÷ fossils per death (solitary)", ha="center", fontsize=8.5)
+    arrow((6.3, 2.5), (7.3, 2.5))
+    ax.text(6.8, 2.65, "death\nclusters", ha="center", fontsize=8, color=INK2)
+    ax.text(8.62, 0.75, "R = fossils per death (gregarious)\n     ÷ fossils per death (solitary)", ha="center", fontsize=8.5)
     save(fig, "F1_schematic")
 
 
@@ -262,7 +281,7 @@ def f8_example() -> None:
                               np.random.default_rng(7))
     years = np.arange(len(greg.population))
     fig, axes = plt.subplots(3, 1, figsize=(6.8, 8.4))
-    for ax, attr, title in ((axes[0], "population", "Prey population"), (axes[1], "predators", "Predators")):
+    for ax, attr, title in ((axes[0], "population", "A  Prey population"), (axes[1], "predators", "B  Predators")):
         ends = []
         for rec, c, name in ((greg, BLUE, f"gregarious (g = {m['group_size']})"), (sol, ORANGE, "solitary")):
             series = getattr(rec, attr)
@@ -285,7 +304,7 @@ def f8_example() -> None:
     for off, rec, c, name in ((-0.2, greg, BLUE, "gregarious"), (0.2, sol, ORANGE, "solitary")):
         ax.bar(x + off, rec.deaths_by_cause / rec.deaths, 0.38, color=c, label=name)
     ax.set_xticks(x, CAUSE_NAMES, rotation=30)
-    ax.set_title("Deaths by cause")
+    ax.set_title("C  Deaths by cause")
     ax.set_ylabel("share of recorded deaths")
     ax.legend(frameon=False)
     fig.suptitle("F8. One paired run (S1 parameter point, seed 7)", x=0.01, ha="left", weight="bold")

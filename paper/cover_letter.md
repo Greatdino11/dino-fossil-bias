@@ -25,7 +25,16 @@ The main findings are:
 
 I think the paper fits *Paleobiology* because it bears directly on how abundance and behavior are inferred from the vertebrate record. Studies counting specimens and studies counting localities can reach opposite conclusions about gregarious taxa from the same record. The manuscript makes that explicit and recommends that abundance studies state their counting unit.
 
-All code, configuration, tests, point-level results and figures are openly available under an MIT license at https://github.com/Greatdino11/dino-fossil-bias (Zenodo DOI: https://doi.org/10.5281/zenodo.24963781). The manuscript is not under consideration elsewhere, and I have no competing interests. As stated in the acknowledgments, the code, analyses and manuscript drafts were produced with the assistance of an AI system (Claude, Anthropic). I directed and reviewed all of the work and take full responsibility for it.
+All code, configuration, tests, point-level results and figures are openly available under an MIT license at https://github.com/Greatdino11/dino-fossil-bias (Zenodo DOI: https://doi.org/10.5281/zenodo.24963781). The manuscript has six figures and three tables in the main text, with three supplementary tables, six supplementary figures and one supplementary text (the ODD protocol). Its main text is well within the 8500-word limit for Research Articles.
+
+I confirm that:
+
+- the manuscript is original, has not been published elsewhere, and is not under consideration by another journal;
+- I am the sole author and have seen and approved the submitted version;
+- I have no conflict of interest or competing interests;
+- I am not under any ethics sanction.
+
+As stated in the Acknowledgments, the code, analyses and manuscript drafts were produced with the assistance of a generative AI system (Claude Opus 5.5, Anthropic). I directed and reviewed all of the work and take full responsibility for it.
 
 Thank you for considering this submission.
 

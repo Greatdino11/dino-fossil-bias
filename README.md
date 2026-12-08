@@ -25,7 +25,7 @@ So gregarious taxa are overrepresented only conditionally, and in specimen count
 | `scripts/` | Sweeps, verdicts, sensitivity analyses, figures, paper tables, Word export |
 | `results/tables/` | Every table in the paper and report |
 | `results/point_level/` | One row per parameter point and scenario (sampled parameters + outcome means), enough to recompute every table |
-| `figures/` | Report figures; `paper/figures/` has the journal set (Fig1–6, FigS1–S6) |
+| `figures/` | Report figures; `paper/figures/` has the journal set (Fig1–6, SupplementaryFigure1–6), `paper/tables/` the separate table files |
 | `paper/` | Manuscript, ODD protocol for the agent-based model, supplementary tables, PBDB pilot note, cover letter |
 | `archive/v1/` | First sweep with placeholder parameter ranges |
 | `PLAN.md` | Analysis plan with the pre-specified criteria |

@@ -1,6 +1,6 @@
 # Supplementary tables
 
-## Table S1. Parameter ranges and sources
+## Supplementary Table 1. Parameter ranges and sources
 
 All inputs are sampled independently by Latin hypercube. "ASSUMPTION" marks ranges with no direct empirical anchor, with the reasoning given. Scenario overrides are in `config/scenarios.yaml`.
 
@@ -51,7 +51,7 @@ All inputs are sampled independently by Latin hypercube. "ASSUMPTION" marks rang
 | `simulation.years` | fixed | 200 |  |
 | `simulation.burn_in_years` | fixed | 50 |  |
 
-## Table S2. Verdict under alternative ranges of scavenger satiation σ
+## Supplementary Table 2. Verdict under alternative ranges of scavenger satiation σ
 
 Subsets of the full sweep (σ was sampled uniformly and independently, so each subset is an exact sample of the narrower range). The weakest ablation is the one that keeps the least of the median effect.
 
@@ -62,7 +62,7 @@ Subsets of the full sweep (σ was sampled uniformly and independently, so each s
 | scavenger-dominated: sigma 0.2-0.6    |    22222 | 1.238 (1.233–1.242) | 76%       | 5%      | S2a (24%)          | partially replicates |
 | v2 full sweep: sigma -0.3-0.6         |    50000 | 1.121 (1.119–1.123) | 55%       | 16%     | S2d (34%)          | partially replicates |
 
-## Table S3. Agent-based check of the shared-site-fate ablations (ρ = 1, 200 points, 10 replicates)
+## Supplementary Table 3. Agent-based check of the shared-site-fate ablations (ρ = 1, 200 points, 10 replicates)
 
 "Kept" is the ablated median log R over the full model's on the same points; pearson_r compares the two models point by point (log R).
 

@@ -106,8 +106,8 @@ class _Parser:
                 return _r("−")
             return _r(t, "up" if not t.isalpha() else "math")
         name = t[1:]
-        if name in GREEK:  # capital Greek is upright, lower-case italic (ISO convention)
-            return _r(GREEK[name], "up" if name[0].isupper() else "math")
+        if name in GREEK:  # Greek is set upright (Paleobiology style guide)
+            return _r(GREEK[name], "up")
         if name in SYMBOLS:
             return _r(SYMBOLS[name])
         if name in SPACES:

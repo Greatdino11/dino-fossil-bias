@@ -2,9 +2,9 @@
 
     uv run python scripts/paper_tables.py
 
-Table S1  parameter ranges and sources (config/params.yaml)
-Table S2  verdict under satiation (sigma) ranges (results/tables/sigma_constrained.csv)
-Table S3  agent-based check of the shared-site-fate ablations (results/tables/abm_shared.md)
+Supplementary Table 1  parameter ranges and sources (config/params.yaml)
+Supplementary Table 2  verdict under satiation (sigma) ranges (results/tables/sigma_constrained.csv)
+Supplementary Table 3  agent-based check of the shared-site-fate ablations (results/tables/abm_shared.md)
 """
 
 from pathlib import Path
@@ -70,19 +70,19 @@ def main() -> None:
     s3 = (TABLES / "abm_shared.md").read_text().split("\n", 2)[2].strip()
     text = f"""# Supplementary tables
 
-## Table S1. Parameter ranges and sources
+## Supplementary Table 1. Parameter ranges and sources
 
 All inputs are sampled independently by Latin hypercube. "ASSUMPTION" marks ranges with no direct empirical anchor, with the reasoning given. Scenario overrides are in `config/scenarios.yaml`.
 
 {table_s1()}
 
-## Table S2. Verdict under alternative ranges of scavenger satiation σ
+## Supplementary Table 2. Verdict under alternative ranges of scavenger satiation σ
 
 Subsets of the full sweep (σ was sampled uniformly and independently, so each subset is an exact sample of the narrower range). The weakest ablation is the one that keeps the least of the median effect.
 
 {table_s2()}
 
-## Table S3. Agent-based check of the shared-site-fate ablations (ρ = 1, 200 points, 10 replicates)
+## Supplementary Table 3. Agent-based check of the shared-site-fate ablations (ρ = 1, 200 points, 10 replicates)
 
 "Kept" is the ablated median log R over the full model's on the same points; pearson_r compares the two models point by point (log R).
 

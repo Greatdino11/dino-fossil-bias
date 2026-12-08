@@ -1,4 +1,4 @@
-# Supplement S2. ODD protocol for the agent-based model
+# Supplementary Text 1. ODD protocol for the agent-based model
 
 This description follows the ODD protocol (Overview, Design concepts, Details; Grimm et al. 2020). The model is implemented in `src/dinosim/abm.py`, and its tests are in `tests/test_abm.py`.
 

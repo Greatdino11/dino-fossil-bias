@@ -36,7 +36,7 @@ Submit through the journal's online system (linked from the Paleobiology page on
 |---|---|
 | Manuscript | `paper/manuscript.docx` |
 | Figures 1–6 (separate files) | `paper/figures/Fig1.pdf` … `Fig6.pdf` (PNG at 300 dpi also available) |
-| Supplementary material | `paper/supplement_tables.docx`, `paper/ODD_abm.docx`, `paper/figures/FigS1.pdf` … `FigS6.pdf` |
+| Supplementary material | `paper/supplement_tables.docx`, `paper/ODD_abm.docx`, `paper/figures/SupplementaryFigure1.pdf` … `SupplementaryFigure6.pdf`, `paper/supplementary_figures.docx` (captions) |
 | Cover letter | `paper/cover_letter.docx` |
 | Data availability | Zenodo DOI from step 2 |
 | ORCID | 0009-0008-1826-1328 |
