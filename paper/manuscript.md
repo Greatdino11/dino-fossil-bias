@@ -175,7 +175,7 @@ On these ranges (γ 0.5–1 with σ 0–0.4; 1,094 points), gregarious species l
 
 To apply the full criteria under shared site fate, we reran the null and the ablations at ρ = 0.5 and 1 (Table 3). The null check passes in every case. But the mechanisms swap. Predation and satiation, central with independent preservation, now matter little: 82–93% of the effect remains without either. Almost all of it comes from catastrophes together with the discovery bonus. Without catastrophes, only 4–11% remains; without the discovery bonus, 9–18%. The verdict therefore stays *partially replicates*, now because the effect depends on a single mechanism (Fig. 6). The agent-based model confirms this at ρ = 1 on its 200 points (Table S3). Its null gives *R* = 1.000. Without catastrophes it keeps 7% of the effect (cohort 8%); without satiation, 85% (cohort 80%); and without the group effect on predation, 82% (cohort 90%). Point-level correlations between the models are *r* = 0.86–0.99.
 
-**Table 3.** Pre-registered criteria under shared site fate, specimens per death.
+**Table 3.** Pre-specified criteria under shared site fate, specimens per death.
 
 | | ρ = 0.5, all | ρ = 0.5, evidence | ρ = 1, all | ρ = 1, evidence |
 |---|---|---|---|---|

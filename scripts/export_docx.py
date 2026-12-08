@@ -1,29 +1,120 @@
-"""Export paper/*.md to Word (.docx) with macOS textutil (no extra dependencies).
+"""Export paper/*.md to Word (.docx), writing the Office Open XML directly (no extra dependencies).
 
-    uv run python scripts/export_docx.py     # -> paper/manuscript.docx, paper/ODD_abm.docx, paper/supplement_tables.docx
+    uv run python scripts/export_docx.py
+    # -> paper/manuscript.docx, ODD_abm.docx, supplement_tables.docx, cover_letter.docx
 
 Handles the Markdown used in the paper: headings, paragraphs, bullet and numbered lists, pipe
-tables, bold, italics and inline code. Figures are submitted separately (paper/figures/).
+tables (as real Word tables), bold, italics and inline code. Body text is Times New Roman 12 pt,
+double-spaced, as journals usually ask for; tables are single-spaced 9 pt. Figures are submitted
+separately (paper/figures/).
 """
 
-import html
 import re
-import subprocess
-import sys
+import zipfile
 from pathlib import Path
+from xml.sax.saxutils import escape
 
 PAPER = Path(__file__).resolve().parents[1] / "paper"
+FILES = ("manuscript", "ODD_abm", "supplement_tables", "cover_letter")
+
+CONTENT_TYPES = """<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types">
+<Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/>
+<Default Extension="xml" ContentType="application/xml"/>
+<Override PartName="/word/document.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.document.main+xml"/>
+<Override PartName="/word/styles.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.styles+xml"/>
+</Types>"""
+RELS = """<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">
+<Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="word/document.xml"/>
+</Relationships>"""
+DOC_RELS = """<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">
+<Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/styles" Target="styles.xml"/>
+</Relationships>"""
+W = 'xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main"'
 
 
-def inline(s: str) -> str:
-    s = html.escape(s, quote=False)
-    s = re.sub(r"`([^`]+)`", r"<code>\1</code>", s)
-    s = re.sub(r"\*\*(.+?)\*\*", r"<b>\1</b>", s)
-    s = re.sub(r"(?<![A-Za-z*])\*(?!\s)(.+?)(?<!\s)\*(?![\w*])", r"<i>\1</i>", s)
-    return s
+def _heading(level: int, size: int) -> str:
+    return (f'<w:style w:type="paragraph" w:styleId="Heading{level}"><w:name w:val="heading {level}"/>'
+            f'<w:basedOn w:val="Normal"/><w:next w:val="Normal"/><w:qFormat/>'
+            f'<w:pPr><w:keepNext/><w:spacing w:before="240" w:after="120" w:line="276" w:lineRule="auto"/>'
+            f'<w:outlineLvl w:val="{level - 1}"/></w:pPr><w:rPr><w:b/><w:sz w:val="{size}"/></w:rPr></w:style>')
 
 
-def to_html(md: str) -> str:
+STYLES = f"""<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<w:styles {W}>
+<w:docDefaults><w:rPrDefault><w:rPr><w:rFonts w:ascii="Times New Roman" w:hAnsi="Times New Roman" w:cs="Times New Roman" w:eastAsia="Times New Roman"/>
+<w:sz w:val="24"/><w:lang w:val="en-US"/></w:rPr></w:rPrDefault>
+<w:pPrDefault><w:pPr><w:spacing w:after="0" w:line="480" w:lineRule="auto"/></w:pPr></w:pPrDefault></w:docDefaults>
+<w:style w:type="paragraph" w:default="1" w:styleId="Normal"><w:name w:val="Normal"/><w:qFormat/></w:style>
+{_heading(1, 32)}{_heading(2, 28)}{_heading(3, 24)}
+<w:style w:type="paragraph" w:styleId="TableText"><w:name w:val="Table Text"/><w:basedOn w:val="Normal"/>
+<w:pPr><w:spacing w:before="20" w:after="20" w:line="240" w:lineRule="auto"/></w:pPr><w:rPr><w:sz w:val="18"/></w:rPr></w:style>
+<w:style w:type="paragraph" w:styleId="ListPara"><w:name w:val="List Para"/><w:basedOn w:val="Normal"/>
+<w:pPr><w:ind w:left="720" w:hanging="360"/></w:pPr></w:style>
+<w:style w:type="table" w:styleId="PaperTable"><w:name w:val="Paper Table"/><w:tblPr>
+<w:tblBorders><w:top w:val="single" w:sz="8" w:color="000000"/><w:bottom w:val="single" w:sz="8" w:color="000000"/>
+<w:insideH w:val="single" w:sz="4" w:color="BFBFBF"/></w:tblBorders>
+<w:tblCellMar><w:left w:w="80" w:type="dxa"/><w:right w:w="80" w:type="dxa"/></w:tblCellMar></w:tblPr></w:style>
+</w:styles>"""
+
+INLINE = re.compile(r"(\*\*.+?\*\*|`[^`]+`|(?<![A-Za-z*])\*(?!\s).+?(?<!\s)\*(?![\w*]))")
+
+
+def runs(text: str, bold: bool = False) -> str:
+    out = []
+    for part in INLINE.split(text):
+        if not part:
+            continue
+        b, i, code = bold, False, False
+        if part.startswith("**") and part.endswith("**") and len(part) > 4:
+            inner, b = part[2:-2], True
+            out.append(runs(inner, bold=True) if "*" in inner else _run(inner, b, False, False))
+            continue
+        if part.startswith("`") and part.endswith("`"):
+            part, code = part[1:-1], True
+        elif part.startswith("*") and part.endswith("*") and len(part) > 2:
+            part, i = part[1:-1], True
+        out.append(_run(part, b, i, code))
+    return "".join(out)
+
+
+def _run(t: str, b: bool, i: bool, code: bool) -> str:
+    props = ("<w:b/>" if b else "") + ("<w:i/>" if i else "") + \
+            ('<w:rFonts w:ascii="Courier New" w:hAnsi="Courier New"/><w:sz w:val="20"/>' if code else "")
+    rpr = f"<w:rPr>{props}</w:rPr>" if props else ""
+    return f'<w:r>{rpr}<w:t xml:space="preserve">{escape(t)}</w:t></w:r>'
+
+
+def para(text: str, style: str | None = None, bold: bool = False) -> str:
+    ppr = f'<w:pPr><w:pStyle w:val="{style}"/></w:pPr>' if style else ""
+    return f"<w:p>{ppr}{runs(text, bold)}</w:p>"
+
+
+def table(rows: list[list[str]]) -> str:
+    ncol = max(len(r) for r in rows)
+    rows = [r + [""] * (ncol - len(r)) for r in rows]
+    # Column widths in proportion to content (capped), within 6.5 in of text width.
+    weight = [min(max(8, max(len(re.sub(r"[*`]", "", r[c])) for r in rows)), 60) for c in range(ncol)]
+    widths = [int(9360 * w / sum(weight)) for w in weight]
+    grid = "".join(f'<w:gridCol w:w="{w}"/>' for w in widths)
+    body = []
+    for r, row in enumerate(rows):
+        cells = "".join(
+            f'<w:tc><w:tcPr><w:tcW w:w="{w}" w:type="dxa"/></w:tcPr>{para(c, "TableText", bold=(r == 0))}</w:tc>'
+            for c, w in zip(row, widths))
+        hdr = "<w:trPr><w:tblHeader/></w:trPr>" if r == 0 else ""
+        body.append(f"<w:tr>{hdr}{cells}</w:tr>")
+    borders = ('<w:tblBorders><w:top w:val="single" w:sz="8" w:space="0" w:color="000000"/>'
+               '<w:bottom w:val="single" w:sz="8" w:space="0" w:color="000000"/>'
+               '<w:insideH w:val="single" w:sz="4" w:space="0" w:color="BFBFBF"/></w:tblBorders>')
+    tblpr = (f'<w:tblPr><w:tblStyle w:val="PaperTable"/><w:tblW w:w="9360" w:type="dxa"/>{borders}'
+             '<w:tblLayout w:type="fixed"/></w:tblPr>')
+    return f"<w:tbl>{tblpr}<w:tblGrid>{grid}</w:tblGrid>{''.join(body)}</w:tbl>" + "<w:p/>"
+
+
+def to_body(md: str) -> str:
     out, lines, i = [], md.splitlines(), 0
     while i < len(lines):
         ln = lines[i]
@@ -31,8 +122,7 @@ def to_html(md: str) -> str:
             i += 1
             continue
         if m := re.match(r"(#{1,6})\s+(.*)", ln):
-            n = len(m.group(1))
-            out.append(f"<h{n}>{inline(m.group(2))}</h{n}>")
+            out.append(para(m.group(2), f"Heading{min(len(m.group(1)), 3)}"))
             i += 1
         elif ln.startswith("|"):
             rows = []
@@ -41,36 +131,47 @@ def to_html(md: str) -> str:
                 if not all(re.fullmatch(r":?-+:?", c) for c in cells):
                     rows.append(cells)
                 i += 1
-            body = "".join("<tr>" + "".join(f"<{'th' if r == 0 else 'td'}>{inline(c)}</{'th' if r == 0 else 'td'}>"
-                                              for c in row) + "</tr>" for r, row in enumerate(rows))
-            out.append(f'<table border="1" cellpadding="3" style="border-collapse:collapse;font-size:9pt">{body}</table>')
+            out.append(table(rows))
         elif re.match(r"\s*([-*]|\d+\.)\s+", ln):
-            tag = "ol" if re.match(r"\s*\d+\.", ln) else "ul"
-            items = []
+            n = 0
             while i < len(lines) and re.match(r"\s*([-*]|\d+\.)\s+", lines[i]):
-                items.append(re.sub(r"\s*([-*]|\d+\.)\s+", "", lines[i], count=1))
+                m = re.match(r"\s*([-*]|\d+\.)\s+(.*)", lines[i])
+                n += 1
+                mark = "•" if m.group(1) in "-*" else f"{n}."
+                out.append(para(f"{mark}\t{m.group(2)}", "ListPara"))
                 i += 1
-            out.append(f"<{tag}>" + "".join(f"<li>{inline(x)}</li>" for x in items) + f"</{tag}>")
+        elif ln.startswith("```"):
+            i += 1
+            while i < len(lines) and not lines[i].startswith("```"):
+                out.append(f'<w:p>{_run(lines[i], False, False, True)}</w:p>')
+                i += 1
+            i += 1
         else:
-            para = []
-            while i < len(lines) and lines[i].strip() and not re.match(r"(#|\||\s*([-*]|\d+\.)\s)", lines[i]):
-                para.append(lines[i].strip())
+            buf = []
+            while i < len(lines) and lines[i].strip() and not re.match(r"(#{1,6}\s|\||\s*([-*]|\d+\.)\s|```)", lines[i]):
+                buf.append(lines[i].strip())
                 i += 1
-            out.append(f"<p>{inline(' '.join(para))}</p>")
-    style = "body{font-family:'Times New Roman';font-size:12pt;line-height:2} h1{font-size:16pt} h2{font-size:14pt} h3{font-size:12pt}"
-    return f"<html><head><meta charset='utf-8'><style>{style}</style></head><body>{''.join(out)}</body></html>"
+            out.append(para(" ".join(buf)))
+            out.append("<w:p/>")  # blank line between paragraphs
+    sect = ('<w:sectPr><w:pgSz w:w="12240" w:h="15840"/><w:pgMar w:top="1440" w:right="1440" w:bottom="1440" '
+            'w:left="1440" w:header="720" w:footer="720" w:gutter="0"/></w:sectPr>')
+    return f'<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\n<w:document {W}><w:body>{"".join(out)}{sect}</w:body></w:document>'
+
+
+def write_docx(md_path: Path, out: Path) -> None:
+    with zipfile.ZipFile(out, "w", zipfile.ZIP_DEFLATED) as z:
+        z.writestr("[Content_Types].xml", CONTENT_TYPES)
+        z.writestr("_rels/.rels", RELS)
+        z.writestr("word/_rels/document.xml.rels", DOC_RELS)
+        z.writestr("word/styles.xml", STYLES)
+        z.writestr("word/document.xml", to_body(md_path.read_text()))
 
 
 def main() -> None:
-    if sys.platform != "darwin":
-        sys.exit("textutil is macOS-only; use pandoc elsewhere")
-    for name in ("manuscript", "ODD_abm", "supplement_tables", "cover_letter"):
-        src = PAPER / f"{name}.md"
-        tmp = PAPER / f".{name}.html"
-        tmp.write_text(to_html(src.read_text()))
-        subprocess.run(["textutil", "-convert", "docx", "-output", str(PAPER / f"{name}.docx"), str(tmp)], check=True)
-        tmp.unlink()
-        print("wrote", PAPER / f"{name}.docx")
+    for name in FILES:
+        out = PAPER / f"{name}.docx"
+        write_docx(PAPER / f"{name}.md", out)
+        print("wrote", out)
 
 
 if __name__ == "__main__":
