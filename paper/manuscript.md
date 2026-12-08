@@ -4,7 +4,7 @@
 
 **Author:** Anmol Deepak
 
-**Affiliation:** [TODO]
+**Affiliation:** Independent researcher
 
 **Corresponding author email:** [TODO]
 
