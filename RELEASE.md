@@ -7,7 +7,7 @@ Steps to publish the code, get a DOI and submit the paper. The steps marked **(y
 1. Create an empty **public** repository on GitHub (for example `dino-fossil-bias`). Don't add a README, license or .gitignore there; they already exist here.
 2. Push from this folder:
    ```bash
-   git remote add origin https://github.com/<your-username>/dino-fossil-bias.git
+   git remote add origin https://github.com/Greatdino11/dino-fossil-bias.git
    git push -u origin main
    ```
 3. Check that GitHub shows the README, LICENSE and `paper/` folder. The run-level parquet files and `data/raw/` stay local; they're in `.gitignore`.
